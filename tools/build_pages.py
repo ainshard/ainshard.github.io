@@ -3,7 +3,7 @@ os.chdir('/home/ubuntu/ai-studio/site_clean_solution_work/repo')
 BK='https://booking.naver.com/booking/13/bizes/1701528'
 VER='<meta name="business-profile-verification" content="1IsJrJ72BEPwMk8QyOMPv__3uKU5G9s9trcU1wVb_5I"><meta name="naver-site-verification" content="e8f8cdb29af5e98bee598ea197807dca4ca594b0" />'
 NAV=[('index.html','홈'),('services.html','케어 공정'),('pricing.html','가격'),('reviews.html','후기'),('news.html','소식')]
-LB={"@context":"https://schema.org","@type":"LocalBusiness","name":"비치움 클린솔루션","alternateName":"클린솔루션","url":"https://clean-solution.co.kr/","image":"https://clean-solution.co.kr/img/logo.png","description":"부산·김해 매트리스·소파·카페트 방문 스팀 케어. UV-C 살균, 고온 스팀(추가금 없음), 피톤치드 마무리.","telephone":"+82-10-8048-6321","address":{"@type":"PostalAddress","addressLocality":"강서구 명지동","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":["부산","김해"],"sameAs":["https://blog.naver.com/home_care_solution","https://m.place.naver.com/place/2029701200/home","https://www.instagram.com/119sofa/"]}
+LB={"@context":"https://schema.org","@type":"LocalBusiness","name":"비치움 클린솔루션","alternateName":"클린솔루션","url":"https://clean-solution.co.kr/","image":"https://clean-solution.co.kr/img/logo.png","description":"부산·김해 매트리스·소파·카페트 방문 스팀 케어. UV-C 살균, 고온 스팀(추가금 없음), 피톤치드 마무리.","telephone":"+82-10-8048-6321","address":{"@type":"PostalAddress","addressLocality":"강서구 명지동","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":[{"@type":"City","name":"부산광역시"},{"@type":"AdministrativeArea","name":"부산 강서구"},{"@type":"AdministrativeArea","name":"부산 강서구 명지동"},{"@type":"AdministrativeArea","name":"부산 사하구"},{"@type":"AdministrativeArea","name":"부산 해운대구"},{"@type":"AdministrativeArea","name":"부산 수영구"},{"@type":"AdministrativeArea","name":"부산 동래구"},{"@type":"AdministrativeArea","name":"부산 부산진구"},{"@type":"AdministrativeArea","name":"부산 연제구"},{"@type":"City","name":"김해시"}],"priceRange":"₩25,000~₩210,000","sameAs":["https://blog.naver.com/home_care_solution","https://m.place.naver.com/place/2029701200/home","https://www.instagram.com/119sofa/"]}
 def _j(f):
     try: return json.dumps(json.load(open(f)),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     except Exception: return 'null'
@@ -98,8 +98,18 @@ def band(h='깨끗해진 하루를 예약하세요',p='방문 가능한 날짜�
     return f'<section class="band"><div class="wrap rv"><h2>{h}</h2><p>{p}</p><div class="row"><a class="btn light" href="{BK}" target="_blank" rel="noopener">네이버로 예약하기</a><a class="btn line" href="tel:01080486321">전화 문의</a></div></div></section>'
 
 # ---------- index
+# ---------- AEO 직답 블록 (가격·공정 수치는 가격표·공정 정본과 동일)
+def _qa_html(qs,title,eyebrow='QUICK ANSWER'):
+    return f'<section class="qa"><div class="wrap"><p class="eyebrow rv">{eyebrow}</p><h2 class="rv">{title}</h2><div class="faq rv">'+''.join(f'<details open><summary>{_h.escape(q)}</summary><p>{_h.escape(a)}</p></details>' for q,a in qs)+'</div></div></section>'
+def _faq_ld(qs): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qs]}
+IDX_QS=[('부산 매트리스 청소 가격은 얼마인가요?','싱글·슈퍼싱글 건식 40,000원, 건식+습식+스팀 80,000원이고, 퀸·더블 45,000원/90,000원, 킹 50,000원/100,000원, 라지킹 60,000원/120,000원입니다. 후면 케어는 추가로 선택할 수 있고, 고온 스팀 추가금은 0원입니다.'),
+('부산 소파 청소 가격은 얼마인가요?','패브릭 소파는 건식+습식+스팀 기준 1인(약 0.8m) 60,000원부터 8인 200,000원까지, 가죽 소파는 클리닝+보호크림 기준 1인 70,000원부터 8인 210,000원까지입니다. 소파 가로 길이로 인원수를 정합니다.'),
+('청소는 어떤 순서로 진행하나요?','UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무, 6단계입니다. 습식은 맑은 물이 나올 때까지 반복하고, 가죽 소파는 스팀 대신 전용 관리로 진행합니다.'),
+('청소 후 얼마나 지나야 마르나요?','소재·실내 습도·계절에 따라 다르지만 일반적으로 반나절~하루입니다. 환기와 선풍기·제습기를 함께 쓰면 빨라집니다.'),
+('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 강서구·사하구·해운대구·수영구·동래구·부산진구·연제구 등 부산 전역과 김해시를 방문합니다.')]
+IDXQA=_qa_html(IDX_QS,'부산 매트리스 청소·부산 소파 청소, 핵심만 먼저 답해드립니다')+f'''<section class="qa"><div class="wrap"><p class="eyebrow rv">BY THE NUMBERS</p><h2 class="rv">숫자로 보는 클린솔루션 케어</h2><ul class="gl rv"><li><b>6단계</b> 공정: UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드 연무</li><li><b>분당 40,000번</b> 진동 흡입으로 섬유 속 먼지를 먼저 회수</li><li><b>0원</b> 스팀 추가금 (고온 스팀 포함 정찰제)</li><li><b>★5.0 · {REVTOTAL}+</b> 네이버 플레이스 평점과 리뷰 수</li><li><b>4개 품목</b> 매트리스·패브릭 소파·가죽 소파·카페트, 가격 25,000원~210,000원</li><li><b>반나절~하루</b> 일반적인 건조 시간</li></ul></div></section>'''
 MQ=f'''<div class="mq rv" id="mq" aria-label="고객 후기 가로 슬라이드"><div class="mq-vp" tabindex="0"><div class="mq-tr" id="mqtr">{''.join(rcard(x) for x in reviews_all())}</div></div><div class="wrap"><div class="mq-ctl"><button type="button" data-mq="prev" aria-label="이전 후기">←</button><button type="button" data-mq="next" aria-label="다음 후기">→</button><button type="button" class="pp" data-mq="pp" aria-pressed="false">일시정지</button></div></div></div>'''
-idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" alt="" aria-hidden="true"><div class="wrap">
+idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" alt="클린솔루션 소파 스팀청소 작업 현장"><div class="wrap">
 <div class="st">
 <p class="eyebrow">PREMIUM HOME CARE · 부산·김해</p>
 <h1>매일 닿는 가구,<br><em>관리의 깊이</em>를<br>바꾸다.</h1>
@@ -120,6 +130,7 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 <div class="wrap"><div class="stats rv">
 <div><b>★5.0</b><span>네이버 플레이스 평점</span></div><div><b>{REVTOTAL}+</b><span>네이버 플레이스 리뷰</span></div><div><b>★5.0</b><span>숨고 평점</span></div><div><b>0원</b><span>스팀 추가금</span></div></div></div>
 
+{IDXQA}
 <section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px">
 <div class="rv"><p class="eyebrow">BRAND STORY</p><h2>매일 닿는 일상의 공간을,<br><em>처음처럼</em></h2></div>
 <div class="rv"><p class="lead" style="margin:0 0 16px">침대와 소파, 카페트는 하루 중 가장 오래 몸이 닿는 곳입니다. 클린솔루션은 그 공간을 처음처럼, 더 깨끗하게 되돌리는 일을 합니다.</p><p style="margin:0 0 16px">얼룩과 냄새는 덜어내고, 집먼지진드기는 살균합니다. 건식으로 먼지를 걷어내고 습식 세척과 고온 스팀, 피톤치드 마무리까지, 보이지 않는 곳까지 정리하는 것이 저희의 방식입니다.</p><p style="margin:0;color:var(--muted)">특수장비를 사용하는 전문가가 직접 부산·김해 전 지역으로 찾아갑니다.</p></div>
@@ -151,7 +162,7 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 {MQ}
 <div class="wrap"><p class="rv" style="margin-top:28px"><a class="btn ghost" href="reviews.html">후기 모두 보기 →</a></p></div></section>
 {band()}'''
-open('index.html','w').write(page('index.html','부산 매트리스·소파 스팀청소 전문 | 클린솔루션','부산 매트리스·소파 스팀청소 전문 클린솔루션. UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드까지 풀코스를 추가금 없는 정찰제로, 맑은 물이 나올 때까지 반복 세척합니다. 부산·김해 방문.',idx))
+open('index.html','w').write(page('index.html','부산 매트리스 청소·부산 소파 청소 전문 | 클린솔루션','부산 매트리스 청소·부산 소파 청소 전문 클린솔루션. UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드까지 풀코스를 추가금 없는 정찰제로, 맑은 물이 나올 때까지 반복 세척합니다. 부산·김해 방문.',idx,extra=ld(_faq_ld(IDX_QS))))
 
 # ---------- services
 FAQ=[('예약·가격',[('스팀 케어에 추가금이 있나요?','없습니다. 고온 스팀은 추가금 없는 정찰제로 진행합니다.'),('예약은 어떻게 하나요?','네이버 예약에서 날짜와 시간을 고르시거나 전화로 문의해 주세요.'),('가격은 항상 같은가요?','2026년 가격표 기준이며, 오염 정도와 현장 상황에 따라 달라질 수 있어 예약 전 문의를 권해드립니다.'),('소파 크기는 어떻게 재나요?','가격 페이지의 측정 가이드를 참고해 주세요. 소파 가로 길이 기준으로 인원수를 정합니다.')]),
@@ -161,8 +172,8 @@ FAQHTML='<div class="tabs" role="tablist" data-tabs>'+''.join(f'<button role="ta
 FAQLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for _,qs in FAQ for q,a in qs]}
 steps=[('자외선 살균 (UV-C)','자외선으로 표면 살균. 모든 작업에 기본으로 들어갑니다.','BASIC'),('오염진단','작업 전 오염 상태와 소재를 꼼꼼히 확인합니다.','CHECK'),('건식 케어','진동 흡입으로 섬유 속 먼지와 오염물을 먼저 걷어냅니다.','DRY'),('습식 케어','깊이 밴 얼룩과 냄새를 맑은 물이 나올 때까지 반복 세정하고 오염수를 흡입합니다.','UNTIL CLEAR'),('고온 스팀','고온 스팀으로 찌든 때 제거, 살균·소독, 진드기 퇴치. 추가금 없음. (가죽 제외)','NO EXTRA FEE'),('피톤치드 연무','마무리 향까지 기본으로 제공합니다.','BASIC')]
 tl=''.join(f'<li class="rv" style="--d:{i*.05}s"><div><b>{a}</b><span>{b}</span><br><span class="tag">{c}</span></div></li>' for i,(a,b,c) in enumerate(steps))
-sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" alt="" aria-hidden="true"><div class="wrap st"><p class="eyebrow">SERVICE PROCESS</p><h1>눈에 보이는 곳부터,<br><em>속까지</em> 6단계.</h1><p class="lead">UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무. 스팀 추가금 없는 정찰제로 진행합니다.</p></div></section>
-<section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px"><div class="rv"><p class="eyebrow">BRAND PHILOSOPHY</p><h2>처음처럼,<br>더 깨끗하게.</h2></div><div class="rv"><p class="lead" style="margin:0 0 16px">클린솔루션의 케어는 '매일 닿는 일상의 공간'에서 출발합니다.</p><p style="margin:0">매트리스·패브릭 소파·가죽 소파·카페트를 대상으로, 얼룩·냄새 제거와 집먼지진드기 살균을 한 번의 방문에 끝냅니다. 공정을 쪼개 옵션으로 팔지 않고, 필요한 단계를 처음부터 기본으로 담았습니다.</p></div></div></div></section>
+sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" alt="패브릭 소파 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">SERVICE PROCESS</p><h1>눈에 보이는 곳부터,<br><em>속까지</em> 6단계.</h1><p class="lead">UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무. 스팀 추가금 없는 정찰제로 진행하는 부산 매트리스 청소·부산 소파 청소 공정입니다.</p></div></section>
+<section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px"><div class="rv"><p class="eyebrow">BRAND PHILOSOPHY</p><h2>처음처럼,<br>더 깨끗하게.</h2></div><div class="rv"><p class="lead" style="margin:0 0 16px">클린솔루션의 케어는 '매일 닿는 일상의 공간'에서 출발합니다.</p><p style="margin:0">부산 매트리스 청소, 부산 소파 청소(패브릭·가죽), 카페트를 대상으로, 얼룩·냄새 제거와 집먼지진드기 살균을 한 번의 방문에 끝냅니다. 공정을 쪼개 옵션으로 팔지 않고, 필요한 단계를 처음부터 기본으로 담았습니다.</p></div></div></div></section>
 <section><div class="wrap"><p class="eyebrow rv">PROCESS</p><h2 class="rv">케어 공정</h2><p class="sub rv">'스팀케어'는 고온의 스팀으로 찌든 때 제거 및 살균, 소독, 진드기 퇴치에 효과적입니다. 상태에 따라 선택 가능한 구성은 가격표를 확인해 주세요.</p><ol class="tl">{tl}</ol></div></section>
 <section class="dk"><div class="wrap"><p class="eyebrow rv">REAL WORK</p><h2 class="rv">실제 작업 사진으로 보는 공정</h2><p class="sub rv">건식·습식·스팀, 세 가지 핵심 공정입니다. 모두 실제 작업 현장 사진이에요.</p>
 <div class="grid g3">
@@ -185,7 +196,7 @@ sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" a
 </div></section>
 <section><div class="wrap"><p class="eyebrow rv">FAQ</p><h2 class="rv">자주 묻는 질문</h2><p class="sub rv">궁금한 주제를 골라 확인하세요.</p><div class="rv">{FAQHTML}</div></div></section>
 {band()}'''
-open('services.html','w').write(page('services.html','케어 공정 | 부산 매트리스·소파 스팀청소 클린솔루션','UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드 연무 6단계 케어 공정. 스팀 추가금 없는 정찰제.',sv,extra=ld(FAQLD)))
+open('services.html','w').write(page('services.html','케어 공정 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드 연무 6단계 케어 공정. 스팀 추가금 없는 정찰제.',sv,extra=ld(FAQLD)))
 
 # ---------- pricing (tables from old index)
 IMG={n:f'<img class="pimg" src="img/{f}.jpg" alt="{n} 실제 작업 사진" loading="lazy">' for n,f in [('매트리스','mat2_after'),('패브릭 소파','sofa_wine1_after'),('가죽 소파','leather_side'),('카페트 · 의자','carpet_b1_after')]}
@@ -200,7 +211,13 @@ def tbl(rows,cols):
 names=['매트리스','패브릭 소파','가죽 소파','카페트 · 의자']
 btn=''.join(f'<button role="tab">{n}</button>' for n in names)
 panels=''.join(f'<div class="panel"><div class="pbox">{IMG[names[i]]}<p class="meta">{c}</p>{tbl(r,c)}</div></div>' for i,(h,c,r) in enumerate(pts))
-pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jpg" alt="" aria-hidden="true"><div class="wrap st"><p class="eyebrow">PRICING</p><h1>투명한 <em>정찰제</em> 가격표</h1><p class="lead">2026년 기준 가격표입니다. 모든 작업에 UV-C 살균, 피톤치드 기본 제공.</p></div></section>
+PR_QS=[('부산 매트리스 청소 가격은 얼마인가요?','싱글·슈퍼싱글 40,000원(건식)·80,000원(건식+습식+스팀), 퀸·더블 45,000/90,000원, 킹 50,000/100,000원, 라지킹 60,000/120,000원입니다. 후면 케어는 추가 선택(20,000~70,000원)입니다.'),
+('부산 소파 청소 가격은 얼마인가요?','패브릭 소파 1인 60,000원, 2인 80,000원, 3인 100,000원, 4인 120,000원, 5인 140,000원, 6인 160,000원, 7인 180,000원, 8인 200,000원입니다. 가죽 소파는 보호크림 포함 70,000~210,000원입니다.'),
+('카페트 청소 가격은 어떻게 정해지나요?','가장 긴 변 기준으로 1m 이내 70,000원, 2m 90,000원, 3m 110,000원, 4m 130,000원, 5m 150,000원이고 1인 의자는 25,000원입니다.'),
+('스팀 추가금이 있나요?','없습니다. 고온 스팀은 추가금 0원 정찰제입니다. 다만 오염 정도와 현장 상황에 따라 달라질 수 있어 예약 전 문의를 권해드립니다.')]
+PRQA=_qa_html(PR_QS,'부산 매트리스 청소·부산 소파 청소 가격, 한눈에 정리','PRICE ANSWER')
+pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jpg" alt="매트리스 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">PRICING</p><h1>투명한 <em>정찰제</em> 가격표</h1><p class="lead">부산 매트리스 청소·부산 소파 청소 2026년 기준 가격표입니다. 모든 작업에 UV-C 살균, 피톤치드 기본 제공.</p></div></section>
+{PRQA}
 <section><div class="wrap"><div class="rv"><div class="tabs" role="tablist" data-tabs>{btn}</div>{panels}</div>
 <p class="cap rv" style="font-size:15px;margin-top:24px">오염 정도와 현장 상황에 따라 달라질 수 있어 예약 전 문의를 권해드립니다.</p>
 <div class="guide3">
@@ -213,17 +230,36 @@ pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jp
 </div>
 <div class="guide" style="margin-top:22px"><div class="card feat rv"><h3>애매하면 전화로 문의</h3><p>측정이 어렵거나 구성이 특이하다면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.</p><a class="btn light" style="margin-top:18px" href="tel:01080486321">전화 문의</a></div></div></div></section>
 {band()}'''
-open('pricing.html','w').write(page('pricing.html','가격 안내 | 부산 매트리스·소파 스팀청소 클린솔루션','매트리스·패브릭소파·가죽소파·카페트 스팀청소 가격표. 스팀 추가금 없는 정찰제.',pr))
+def _offers():
+    out=[]
+    for h,c,r in pts:
+        modes=[x.strip() for x in c.split('/')];last=''
+        for cls,th,tds in re.findall(r'<tr( class="sub")?><th>(.*?)</th>(.*?)</tr>',r):
+            nm=f'{last} {th}' if cls else th
+            if not cls: last=th
+            for i,v in enumerate(re.findall(r'<td>([\d,]+)원</td>',tds)):
+                out.append({"@type":"Offer","name":f"{nm if '의자' in nm else h+' '+nm} ({modes[min(i,len(modes)-1)]})","price":v.replace(',',''),"priceCurrency":"KRW"})
+    return out
+OFFERLD={"@context":"https://schema.org","@type":"Service","name":"매트리스·소파·카페트 방문 스팀청소","serviceType":"가구 스팀 청소","provider":{"@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"telephone":LB["telephone"]},"areaServed":LB["areaServed"],"offers":{"@type":"AggregateOffer","priceCurrency":"KRW","lowPrice":"25000","highPrice":"210000","offers":_offers()}}
+open('pricing.html','w').write(page('pricing.html','가격 안내 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소·카페트 스팀청소 가격표. 스팀 추가금 없는 정찰제.',pr,extra=ld(OFFERLD)+ld(_faq_ld(PR_QS))))
 
 # ---------- reviews
 CHL=''.join((f'<a class="chan" href="{_h.escape(c["url"])}" target="_blank" rel="noopener">' if c.get('url') else '<a class="chan" style="opacity:.6">')+f'<span><b>{_h.escape(c["name"])}</b><small>{_h.escape(c.get("summary") or "후기 준비 중")}</small></span><span>{"→" if c.get("url") else ""}</span></a>' for c in REV['channels'])
-rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="" aria-hidden="true"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">네이버·당근·숨고에 남겨주신 후기를 한곳에서 확인하세요.</p></div></section>
+def _rev_ld():
+    out=[]
+    for c in REV['channels']:
+        for x in c.get('excerpts',[]):
+            m=re.match(r'^“?(.*?)”?\s—\s(.+?)\s·\s(\d{4}-\d\d-\d\d)\s·\s★([\d.]+)',x)
+            if m: out.append({"@type":"Review","reviewBody":m.group(1),"author":{"@type":"Person","name":m.group(2)},"datePublished":m.group(3),"reviewRating":{"@type":"Rating","ratingValue":m.group(4),"bestRating":"5"},"itemReviewed":{"@type":"LocalBusiness","name":LB["name"]}})
+    return out
+RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","bestRating":"5","reviewCount":str(REVTOTAL)},"review":_rev_ld()}
+rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
 <section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">핵심 문장은 형광펜으로 표시했어요.</p></div>{MQ}</section>
 <section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
 <div class="grid g3" id="rlist">{''.join(rcard(x," rv in") for x in reviews_all())}</div>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''
-open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스·소파 스팀청소 클린솔루션','네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv))
+open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv,extra=ld(RVLD)))
 
 # ---------- news
 NLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in ALLP)
@@ -234,10 +270,11 @@ _kc=_C(p['kind'] for p in ALLP)
 KCHIPS='<div class="kchips" id="kchips" role="group" aria-label="품목별 보기" hidden><button type="button" class="on" data-k="" aria-pressed="true">전체</button>'+''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{k}</button>' for k in ('매트리스','패브릭소파','가죽소파','카페트') if _kc[k])+'</div>'
 CLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in ALLP)
 CASES=(f'''<div id="cases" style="margin-top:96px"><p class="eyebrow">ALL CASES</p><h2 style="font-size:30px">블로그 작업사례 <span id="ckind">전체</span> <small id="ccount" style="font-size:16px;color:var(--muted)">{len(ALLP)}편</small></h2><p class="sub">매트리스·소파·카페트 실제 작업 후기를 모두 모았어요. 제목을 누르면 블로그 글로 이동합니다.</p><div class="plist" id="clist" style="margin-top:24px">{CLIST}</div><nav class="pager" id="cpager" aria-label="작업사례 페이지"></nav></div>''' if NEWS_MODE=='both' else '')
-nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="" aria-hidden="true"><div class="wrap st"><p class="eyebrow">NEWS</p><h1>작업 <em>내역</em></h1><p class="lead">블로그의 최신 작업 후기와 인스타그램 릴스, 모든 채널을 한곳에서.</p></div></section>
+nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="UV-C 자외선 살균"><div class="wrap st"><p class="eyebrow">NEWS</p><h1>작업 <em>내역</em></h1><p class="lead">블로그의 최신 작업 후기와 인스타그램 릴스, 모든 채널을 한곳에서.</p></div></section>
 <section><div class="wrap"><div class="grid g2" style="grid-template-columns:1.5fr 1fr;gap:40px;align-items:start">
 <div id="blog"><p class="eyebrow rv">BLOG</p><div class="nhead"><div class="tl2"><h2 class="rv" style="font-size:30px">블로그 최신 글</h2><a class="blk" href="{BLOGU}" target="_blank" rel="noopener">{NB_SVG}<span>블로그 바로가기 →</span></a></div>{KCHIPS}</div><div class="plist" id="nlist" style="margin-top:24px">{NLIST}</div><nav class="pager" id="npager" aria-label="블로그 글 페이지"></nav></div>
 <div class="rv"><p class="eyebrow">INSTAGRAM</p><div class="reel"><h3>@119sofa</h3><p>인스타그램에서 최신 작업 릴스를 확인하세요.</p><a class="btn light" style="justify-self:start" href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener">릴스 바로 보기 →</a></div></div></div>
+<a class="chan rv" href="cases.html" style="margin-top:56px"><span><b>대표 작업 사례 6선</b><small>오염 종류별 현장 정리와 관리 팁</small></span>→</a>
 {CASES}
 <h2 class="rv" style="margin-top:96px">전 채널 바로가기</h2><div class="grid g3" style="margin-top:24px">
 <a class="chan rv" href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener"><span><b>네이버 블로그</b><small>작업 사례와 후기</small></span>→</a>
@@ -249,20 +286,40 @@ nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="" a
 nw=nw.replace('<div class="grid g2" style="grid-template-columns:1.5fr 1fr;','<div class="grid g2 nwg" style="grid-template-columns:1.5fr 1fr;')
 open('news.html','w').write(page('news.html','작업 내역 | 부산 매트리스·소파 스팀청소 클린솔루션','클린솔루션 블로그 최신 작업글과 인스타그램 릴스, 전 채널 바로가기.',nw))
 
-# 사파리 기본 콘텐츠 차단기 대비(형원님 아이패드 실측 2026-12-11): 외부 img 요청이 통째로 막혀 HTML 인라인(data URI)만 보임
-# → <img src="img/..."> 를 WebP(최대 1200px) data URI 로 치환. 원본 img/ 파일은 그대로 둔다(og:image·폴백용).
-import base64, io, re as _re
+# ---------- cases (대표 작업 사례 — data/cases.json, 블로그 원문 사실만 요약)
+CS=json.load(open('data/cases.json',encoding='utf-8'))
+def _case(c):
+    e=_h.escape
+    steps=''.join(f'<li>{e(x)}</li>' for x in c['work'])
+    return f"""<article class="card case rv" id="{e(c['id'])}"><p class="eyebrow">{e(c['kind'])} · {e(c['area'])}</p><h2 style="font-size:24px;margin:0 0 14px">{e(c['title'])}</h2>
+<h3 style="font-size:16px;margin:18px 0 6px">현장 상황</h3><p>{e(c['situation'])}</p>
+<h3 style="font-size:16px;margin:18px 0 6px">작업 내용</h3><ul class="gl">{steps}</ul>
+<h3 style="font-size:16px;margin:18px 0 6px">결과</h3><p>{e(c['result'])}</p>
+<div style="margin-top:18px;padding:16px 18px;border-radius:12px;background:#f0fdf4"><h3 style="font-size:16px;margin:0 0 6px">Q. {e(c['q'])}</h3><p>{e(c['a'])}</p></div>
+<a class="more" href="{e(c['url'])}" target="_blank" rel="noopener">사진과 함께 블로그 원문 보기 →</a></article>"""
+CSLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":c['q'],"acceptedAnswer":{"@type":"Answer","text":c['a']}} for c in CS]}
+cs=f"""<section class="ph photo"><img class="hero-bg" src="img/hero.jpg" alt="클린솔루션 소파 스팀청소 작업 현장"><div class="wrap st"><p class="eyebrow">CASES</p><h1>대표 <em>작업 사례</em></h1><p class="lead">부산·김해에서 실제로 케어한 매트리스·소파·카페트 현장을 오염 종류별로 정리했습니다.</p></div></section>
+<section><div class="wrap"><div class="grid g2" style="gap:28px;align-items:start">{''.join(_case(c) for c in CS)}</div>
+<p class="cap rv" style="font-size:15px;margin-top:28px">더 많은 현장은 <a href="news.html#cases">작업 내역</a>에서 확인하세요.</p></div></section>
+{band()}"""
+open('cases.html','w').write(page('cases.html','대표 작업 사례 | 부산 매트리스·소파 스팀청소 클린솔루션','매트리스 땀얼룩·강아지 소변, 패브릭 소파 슬라임·볼펜 낙서, 가죽 소파 기름때, 카페트 음식 얼룩까지 부산·김해 실제 작업 사례와 관리 팁.',cs,extra=ld(CSLD)))
+
+# 이미지 경량화(형원님 결정 #27826, 2026-12-12): 인라인 data URI 폐기 → img/w/*.webp 외부 파일로 분리(HTML 경량화).
+# 아이패드 사파리 차단기에서 사진이 막히는 리스크는 형원님이 감수. 원본 img/ 는 그대로(og:image·폴백).
+import io, os, re as _re
 from PIL import Image as _Im
+os.makedirs('img/w', exist_ok=True)
 _cache = {}
-def _data_uri(path):
-    if path not in _cache:
+def _webp(path, hero=False):
+    if (path, hero) not in _cache:
+        out = 'img/w/' + os.path.splitext(os.path.basename(path))[0] + ('-h' if hero else '') + '.webp'
         im = _Im.open(path)
         im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
-        im.thumbnail((1200, 1200))
-        b = io.BytesIO(); im.save(b, 'WEBP', quality=72)
-        _cache[path] = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
-    return _cache[path]
-for _f in ('index.html', 'services.html', 'pricing.html', 'reviews.html', 'news.html'):
+        im.thumbnail((1200, 1200) if hero else (800, 800))
+        im.save(out, 'WEBP', quality=62)
+        _cache[(path, hero)] = out
+    return _cache[(path, hero)]
+for _f in ('index.html', 'services.html', 'pricing.html', 'reviews.html', 'news.html', 'cases.html'):
     _h = open(_f, encoding='utf-8').read()
-    _h = _re.sub(r'(<img\b[^>]*?\ssrc=")(img/[^"]+)(")', lambda m: m.group(1) + _data_uri(m.group(2)) + m.group(3), _h)
+    _h = _re.sub(r'(<img\b[^>]*?\ssrc=")(img/[^"]+)(")', lambda m: m.group(1) + _webp(m.group(2), 'hero-bg' in m.group(1)) + m.group(3), _h)
     open(_f, 'w', encoding='utf-8').write(_h)

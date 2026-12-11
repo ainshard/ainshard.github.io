@@ -1,7 +1,7 @@
 import re,os,json
 os.chdir('/home/ubuntu/ai-studio/site_clean_solution_work/repo')
 BK='https://booking.naver.com/booking/13/bizes/1701528'
-VER='<meta name="business-profile-verification" content="1IsJrJ72BEPwMk8QyOMPv__3uKU5G9s9trcU1wVb_5I">'
+VER='<meta name="business-profile-verification" content="1IsJrJ72BEPwMk8QyOMPv__3uKU5G9s9trcU1wVb_5I"><meta name="naver-site-verification" content="e8f8cdb29af5e98bee598ea197807dca4ca594b0" />'
 NAV=[('index.html','홈'),('services.html','케어 공정'),('pricing.html','가격'),('reviews.html','후기'),('news.html','소식')]
 LB={"@context":"https://schema.org","@type":"LocalBusiness","name":"비치움 클린솔루션","alternateName":"클린솔루션","url":"https://clean-solution.co.kr/","image":"https://clean-solution.co.kr/img/logo.png","description":"부산·김해 매트리스·소파·카페트 방문 스팀 케어. UV-C 살균, 고온 스팀(추가금 없음), 피톤치드 마무리.","telephone":"+82-10-8048-6321","address":{"@type":"PostalAddress","addressLocality":"강서구 명지동","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":["부산","김해"],"sameAs":["https://blog.naver.com/home_care_solution","https://m.place.naver.com/place/2029701200/home","https://www.instagram.com/119sofa/"]}
 def _j(f):

@@ -74,6 +74,19 @@ td+td{padding-left:14px}
 .cta-band{background:var(--ink);color:#fff;border:0;text-align:center}
 .cta-band h2{color:#fff}.cta-band p{color:#c9c3ba;margin:0 0 30px}
 .cta-band .btn.ghost{color:#fff;border-color:#fff}.cta-band .btn.ghost:hover{background:#fff;color:var(--ink)}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.rc h3{margin:0;font-size:19px}.rc .sum{margin:0;color:var(--muted);font-size:15px}
+.rc blockquote{margin:0;padding-left:14px;border-left:2px solid var(--line);font-size:15px;color:var(--ink)}
+.rc a{margin-top:auto;font-weight:600;color:var(--green);text-decoration:none}.rc a:hover{text-decoration:underline}
+.nw{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.nl{list-style:none;margin:0;padding:0}.nl li{border-top:1px solid var(--line)}
+.nl a{display:flex;justify-content:space-between;gap:18px;padding:14px 0;text-decoration:none;transition:color .2s}
+.nl a:hover{color:var(--blue)}.nl time{color:var(--muted);font-size:14px;white-space:nowrap}
+.rl{display:grid;gap:12px;align-content:start}
+.rl a{text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;font-weight:600}
+.rl small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.nh{font-size:14px;color:var(--muted);letter-spacing:.08em;margin:0 0 8px}
 footer{padding:44px 0 60px;font-size:14px;color:var(--muted);background:var(--bg)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer p{margin:0 0 4px}
@@ -82,7 +95,7 @@ footer p{margin:0 0 4px}
  .hero .wrap,.area{grid-template-columns:1fr;gap:36px}
  .hero{min-height:0;padding:44px 0 64px}.hero img{max-width:420px}
  .cards,.steps{grid-template-columns:repeat(2,1fr)}
- .price-grid{grid-template-columns:1fr}
+ .price-grid,.rv,.nw{grid-template-columns:1fr}
  section{padding:72px 0}
  nav a:not(.btn){display:none}
 }
@@ -98,7 +111,7 @@ footer p{margin:0 0 4px}
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="#top">클린<b>솔루션</b></a>
- <nav aria-label="주요 메뉴"><a href="#service">서비스</a><a href="#process">진행 순서</a><a href="#price">가격</a><a href="#area">지역·문의</a><a class="btn" href="https://booking.naver.com/booking/13/bizes/1701528" target="_blank" rel="noopener">예약하기</a></nav>
+ <nav aria-label="주요 메뉴"><a href="#service">서비스</a><a href="#process">진행 순서</a><a href="#price">가격</a><a href="#reviews">후기</a><a href="#news">소식</a><a href="#area">지역·문의</a><a class="btn" href="https://booking.naver.com/booking/13/bizes/1701528" target="_blank" rel="noopener">예약하기</a></nav>
 </div></header>
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
@@ -173,6 +186,21 @@ footer p{margin:0 0 4px}
  <p class="foot-note"><b>모든 작업에 UV-C 살균, 피톤치드 기본 제공.</b> 금액은 2026년 가격표 기준입니다.</p>
 </div></section>
 
+<section id="reviews"><div class="wrap">
+ <h2>고객 후기 모아보기</h2>
+ <p class="sub">네이버·당근·숨고에 남겨주신 후기를 한곳에서 확인하세요.</p>
+ <div class="rv" id="rv"></div>
+</div></section>
+
+<section id="news"><div class="wrap">
+ <h2>시공 소식</h2>
+ <p class="sub">블로그의 최신 작업 후기와 인스타그램 릴스입니다.</p>
+ <div class="nw">
+  <div><p class="nh">블로그 최신 글</p><ul class="nl" id="nl"></ul></div>
+  <div><p class="nh">인스타그램 릴스</p><div class="rl" id="rl"></div></div>
+ </div>
+</div></section>
+
 <section id="area"><div class="wrap area">
  <div>
   <h2>부산·김해 전 지역 출장</h2>
@@ -183,6 +211,8 @@ footer p{margin:0 0 4px}
   <a href="https://booking.naver.com/booking/13/bizes/1701528" target="_blank" rel="noopener"><span>네이버 예약<small>원하는 날짜와 시간 선택</small></span><span aria-hidden="true">→</span></a>
   <a href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener"><span>네이버 블로그<small>작업 사례와 후기</small></span><span aria-hidden="true">→</span></a>
   <a href="https://m.place.naver.com/place/2029701200/home" target="_blank" rel="noopener"><span>네이버 플레이스<small>리뷰·영업 정보</small></span><span aria-hidden="true">→</span></a>
+  <a href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener"><span>인스타그램<small>@119sofa 작업 릴스</small></span><span aria-hidden="true">→</span></a>
+  <a href="tel:01080486321"><span>전화 연결<small>바로 상담하기</small></span><span aria-hidden="true">→</span></a>
  </div>
 </div></section>
 
@@ -196,5 +226,28 @@ footer p{margin:0 0 4px}
  <div><p><strong>비치움 클린솔루션</strong> · 대표 송형원</p><p>부산 강서구 명지동 · 부산/경남 방문 케어</p></div>
  <div><p>© 2026 Clean Solution</p></div>
 </div></footer>
+<script>
+(function(){
+ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+ function get(u){return fetch(u).then(function(r){return r.json()}).catch(function(){return null})}
+ get('data/reviews.json').then(function(d){
+  var box=document.getElementById('rv');if(!d)return;
+  d.channels.forEach(function(c){
+   var k=el('div','rc');k.appendChild(el('h3',0,c.name));
+   if(c.summary)k.appendChild(el('p','sum',c.summary));
+   (c.excerpts||[]).forEach(function(x){k.appendChild(el('blockquote',0,x))});
+   if(c.url){var a=el('a',0,c.label+' →');a.href=c.url;a.target='_blank';a.rel='noopener';k.appendChild(a)}
+   box.appendChild(k)})});
+ get('data/news.json').then(function(d){
+  var ul=document.getElementById('nl');if(!d)return;
+  d.posts.forEach(function(p){var li=el('li'),a=el('a');a.href=p.url;a.target='_blank';a.rel='noopener';
+   a.appendChild(el('span',0,p.title));a.appendChild(el('time',0,p.date));li.appendChild(a);ul.appendChild(li)})});
+ get('data/reels.json').then(function(d){
+  var b=document.getElementById('rl');
+  ((d&&d.reels)||[]).forEach(function(r){var a=el('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.appendChild(el('span',0,r.title));b.appendChild(a)});
+  var m=el('a');m.href='https://www.instagram.com/119sofa/';m.target='_blank';m.rel='noopener';
+  m.appendChild(el('span',0,'@119sofa 릴스 바로 보기 →'));var sm=el('small',0,'인스타그램에서 최신 작업 영상을 확인하세요');m.appendChild(sm);b.appendChild(m)});
+})();
+</script>
 </body>
 </html>

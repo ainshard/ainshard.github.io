@@ -11,7 +11,7 @@ def _j(f):
 INLINE_JS=open('js/main.js').read().replace('</script','<\\/script')
 # 차단기·JS 비활성 대비: 후기·소식·카드 문구는 전부 빌드 시 정적 HTML로 렌더(JS는 움직임 보강만)
 import html as _h
-NEWS=json.load(open('data/news.json'))['posts']; REV=json.load(open('data/reviews.json'))
+NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.load(open('data/reviews.json'))
 KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','100% 만족','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
 def _hl(t):
     m=[]
@@ -215,10 +215,15 @@ open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매�
 
 # ---------- news
 NLIST=''.join(f'<a class="post" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in NEWS)
+from collections import Counter as _C
+_kc=_C(p['kind'] for p in ALLP)
+KCHIPS='<div class="kchips" id="kchips" role="group" aria-label="품목별 보기" hidden><button type="button" class="on" data-k="" aria-pressed="true">전체</button>'+''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{k}<small>{_kc[k]}</small></button>' for k in ('매트리스','패브릭소파','가죽소파','카페트') if _kc[k])+'</div>'
+CLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in ALLP)
 nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="" aria-hidden="true"><div class="wrap st"><p class="eyebrow">NEWS</p><h1>작업 <em>내역</em></h1><p class="lead">블로그의 최신 작업 후기와 인스타그램 릴스, 모든 채널을 한곳에서.</p></div></section>
 <section><div class="wrap"><div class="grid g2" style="grid-template-columns:1.5fr 1fr;gap:40px;align-items:start">
-<div><p class="eyebrow rv">BLOG</p><h2 class="rv" style="font-size:30px">블로그 최신 글</h2><div class="plist" id="nlist" style="margin-top:24px">{NLIST}</div></div>
+<div><p class="eyebrow rv">BLOG</p><div class="nhead"><h2 class="rv" style="font-size:30px">블로그 최신 글</h2>{KCHIPS}</div><div class="plist" id="nlist" style="margin-top:24px">{NLIST}</div></div>
 <div class="rv"><p class="eyebrow">INSTAGRAM</p><div class="reel"><h3>@119sofa</h3><p>인스타그램에서 최신 작업 릴스를 확인하세요.</p><a class="btn light" style="justify-self:start" href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener">릴스 바로 보기 →</a></div></div></div>
+<div id="cases" style="margin-top:96px"><p class="eyebrow">ALL CASES</p><h2 style="font-size:30px">블로그 작업사례 <span id="ckind">전체</span> <small id="ccount" style="font-size:16px;color:var(--muted)">{len(ALLP)}편</small></h2><p class="sub">매트리스·소파·카페트 실제 작업 후기를 모두 모았어요. 제목을 누르면 블로그 글로 이동합니다.</p><div class="plist" id="clist" style="margin-top:24px">{CLIST}</div><nav class="pager" id="cpager" aria-label="작업사례 페이지"></nav></div>
 <h2 class="rv" style="margin-top:96px">전 채널 바로가기</h2><div class="grid g3" style="margin-top:24px">
 <a class="chan rv" href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener"><span><b>네이버 블로그</b><small>작업 사례와 후기</small></span>→</a>
 <a class="chan rv" href="https://m.place.naver.com/place/2029701200/home" target="_blank" rel="noopener"><span><b>네이버 플레이스</b><small>리뷰·영업 정보</small></span>→</a>

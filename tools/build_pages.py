@@ -11,6 +11,16 @@ def _j(f):
 INLINE_JS=open('js/main.js').read().replace('</script','<\\/script')
 # 차단기·JS 비활성 대비: 후기·소식·카드 문구는 전부 빌드 시 정적 HTML로 렌더(JS는 움직임 보강만)
 import html as _h
+BLOGU='https://blog.naver.com/home_care_solution'; IGU='https://www.instagram.com/119sofa/'
+IG_SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>'
+NB_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#03C75A"/><path d="M8 7h2.6l2.8 4.4V7H16v10h-2.6l-2.8-4.4V17H8z" fill="#fff"/></svg>'
+SNS_NAV=f'<a class="sns" href="{BLOGU}" target="_blank" rel="noopener" aria-label="네이버 블로그">{NB_SVG}</a><a class="sns ig" href="{IGU}" target="_blank" rel="noopener" aria-label="인스타그램 @119sofa">{IG_SVG}</a>'
+SNS_FLOAT='<div class="fsns">'+f'<a class="f" href="{BLOGU}" target="_blank" rel="noopener" aria-label="네이버 블로그">'+NB_SVG.replace('width="18" height="18"','width="26" height="26"')+'</a>'+f'<a class="f ig" href="{IGU}" target="_blank" rel="noopener" aria-label="인스타그램 @119sofa">'+IG_SVG.replace('width="18" height="18"','width="24" height="24"')+'</a></div>'
+# 플레이스 리뷰 수: seo_insights.track_own_reviews() 가 매일 00:08 기록하는 방문자+블로그 리뷰 합 (실패 시 178)
+try:
+    _rs=json.load(open('/home/ubuntu/blog_bot/seo_review_history.json'))['series'][-1]; REVTOTAL=int(_rs['visitor_reviews'])+int(_rs['blog_reviews'])
+except Exception:
+    REVTOTAL=178
 NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.load(open('data/reviews.json'))
 KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','100% 만족','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
 def _hl(t):
@@ -58,6 +68,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <meta property="og:image" content="https://clean-solution.co.kr/img/logo.png">
 <meta name="theme-color" content="#0d1714">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="canonical" href="https://clean-solution.co.kr/{"" if fn=="index.html" else fn}">
 <link rel="stylesheet" href="css/style.css">
 {ld(LB)}
 {extra}
@@ -67,7 +78,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <header class="hd"><div class="pill">
 <a class="brand" href="index.html"><svg class="wm" viewBox="0 0 154 36" width="137" height="32" aria-hidden="true" focusable="false"><defs><clipPath id="wm-a"><text x="0" y="28">클린</text><text x="68" y="28">솔루션</text></clipPath><clipPath id="wm-k"><text x="0" y="28">클린</text></clipPath><clipPath id="wm-s"><text x="68" y="28">솔루션</text></clipPath><linearGradient id="wm-g" gradientUnits="userSpaceOnUse" x1="-44" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><path id="wm-w" d="M-400 -6H0q9 6 0 12t0 12t0 12t0 12t0 12H-400z"/></defs><text class="wk" x="0" y="28">클린</text><text x="68" y="28" fill="#10b981">솔루션</text><g clip-path="url(#wm-a)"><use class="wc" href="#wm-w" fill="url(#wm-g)"/></g><g class="wl"><g clip-path="url(#wm-k)"><use href="#wm-w" fill="#fff"/></g><g clip-path="url(#wm-s)"><use href="#wm-w" fill="#10b981"/></g></g><g class="sp" fill="#fbbf24"><g transform="translate(51 5)"><g class="s1"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(20 3)"><g class="s2"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(15 27)"><g class="s3"><path d="M0-7Q1.3-1.3 7 0Q1.3 1.3 0 7Q-1.3 1.3-7 0Q-1.3-1.3 0-7z"/></g></g></g></svg><span class="sr-only">클린솔루션</span></a>
 <input type="checkbox" id="nav-tog" class="nav-tog" hidden><label for="nav-tog" class="burger" role="button" aria-label="메뉴"><i></i><i></i></label>
-<nav class="nav" aria-label="주요 메뉴">{nav}<a class="cta" href="{BK}" target="_blank" rel="noopener">예약하기</a></nav>
+<nav class="nav" aria-label="주요 메뉴">{nav}{SNS_NAV}<a class="cta" href="{BK}" target="_blank" rel="noopener">예약하기</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -78,6 +89,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <div><b>채널</b><a href="{BK}" target="_blank" rel="noopener">네이버 예약</a><a href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener">네이버 블로그</a><a href="https://m.place.naver.com/place/2029701200/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener">인스타그램 @119sofa</a><a href="tel:01080486321">전화 010-8048-6321</a></div>
 </div></footer>
 <div class="fb"><a class="t" href="tel:01080486321">전화 문의</a><a href="{BK}" target="_blank" rel="noopener">예약하기</a></div>
+{SNS_FLOAT}
 <script>{INLINE_JS}</script>
 </body>
 </html>
@@ -106,7 +118,7 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 </div></section>
 
 <div class="wrap"><div class="stats rv">
-<div><b>★5.0</b><span>네이버 플레이스 평점</span></div><div><b>178+</b><span>네이버 플레이스 리뷰</span></div><div><b>★5.0</b><span>숨고 평점</span></div><div><b>0원</b><span>스팀 추가금</span></div></div></div>
+<div><b>★5.0</b><span>네이버 플레이스 평점</span></div><div><b>{REVTOTAL}+</b><span>네이버 플레이스 리뷰</span></div><div><b>★5.0</b><span>숨고 평점</span></div><div><b>0원</b><span>스팀 추가금</span></div></div></div>
 
 <section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px">
 <div class="rv"><p class="eyebrow">BRAND STORY</p><h2>매일 닿는 일상의 공간을,<br><em>처음처럼</em></h2></div>
@@ -214,16 +226,19 @@ rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt=""
 open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스·소파 스팀청소 클린솔루션','네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv))
 
 # ---------- news
-NLIST=''.join(f'<a class="post" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in NEWS)
+NLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in ALLP)
+import os as _os
+NEWS_MODE=_os.environ.get('NEWS_MODE','merged')  # merged: 최신 글 목록 하나에 페이지 / both: 아래 '작업사례 전체' 칸도 유지
 from collections import Counter as _C
 _kc=_C(p['kind'] for p in ALLP)
-KCHIPS='<div class="kchips" id="kchips" role="group" aria-label="품목별 보기" hidden><button type="button" class="on" data-k="" aria-pressed="true">전체</button>'+''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{k}<small>{_kc[k]}</small></button>' for k in ('매트리스','패브릭소파','가죽소파','카페트') if _kc[k])+'</div>'
+KCHIPS='<div class="kchips" id="kchips" role="group" aria-label="품목별 보기" hidden><button type="button" class="on" data-k="" aria-pressed="true">전체</button>'+''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{k}</button>' for k in ('매트리스','패브릭소파','가죽소파','카페트') if _kc[k])+'</div>'
 CLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in ALLP)
+CASES=(f'''<div id="cases" style="margin-top:96px"><p class="eyebrow">ALL CASES</p><h2 style="font-size:30px">블로그 작업사례 <span id="ckind">전체</span> <small id="ccount" style="font-size:16px;color:var(--muted)">{len(ALLP)}편</small></h2><p class="sub">매트리스·소파·카페트 실제 작업 후기를 모두 모았어요. 제목을 누르면 블로그 글로 이동합니다.</p><div class="plist" id="clist" style="margin-top:24px">{CLIST}</div><nav class="pager" id="cpager" aria-label="작업사례 페이지"></nav></div>''' if NEWS_MODE=='both' else '')
 nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="" aria-hidden="true"><div class="wrap st"><p class="eyebrow">NEWS</p><h1>작업 <em>내역</em></h1><p class="lead">블로그의 최신 작업 후기와 인스타그램 릴스, 모든 채널을 한곳에서.</p></div></section>
 <section><div class="wrap"><div class="grid g2" style="grid-template-columns:1.5fr 1fr;gap:40px;align-items:start">
-<div><p class="eyebrow rv">BLOG</p><div class="nhead"><h2 class="rv" style="font-size:30px">블로그 최신 글</h2>{KCHIPS}</div><div class="plist" id="nlist" style="margin-top:24px">{NLIST}</div></div>
+<div id="blog"><p class="eyebrow rv">BLOG</p><div class="nhead"><div class="tl2"><h2 class="rv" style="font-size:30px">블로그 최신 글</h2><a class="blk" href="{BLOGU}" target="_blank" rel="noopener">{NB_SVG}<span>블로그 바로가기 →</span></a></div>{KCHIPS}</div><div class="plist" id="nlist" style="margin-top:24px">{NLIST}</div><nav class="pager" id="npager" aria-label="블로그 글 페이지"></nav></div>
 <div class="rv"><p class="eyebrow">INSTAGRAM</p><div class="reel"><h3>@119sofa</h3><p>인스타그램에서 최신 작업 릴스를 확인하세요.</p><a class="btn light" style="justify-self:start" href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener">릴스 바로 보기 →</a></div></div></div>
-<div id="cases" style="margin-top:96px"><p class="eyebrow">ALL CASES</p><h2 style="font-size:30px">블로그 작업사례 <span id="ckind">전체</span> <small id="ccount" style="font-size:16px;color:var(--muted)">{len(ALLP)}편</small></h2><p class="sub">매트리스·소파·카페트 실제 작업 후기를 모두 모았어요. 제목을 누르면 블로그 글로 이동합니다.</p><div class="plist" id="clist" style="margin-top:24px">{CLIST}</div><nav class="pager" id="cpager" aria-label="작업사례 페이지"></nav></div>
+{CASES}
 <h2 class="rv" style="margin-top:96px">전 채널 바로가기</h2><div class="grid g3" style="margin-top:24px">
 <a class="chan rv" href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener"><span><b>네이버 블로그</b><small>작업 사례와 후기</small></span>→</a>
 <a class="chan rv" href="https://m.place.naver.com/place/2029701200/home" target="_blank" rel="noopener"><span><b>네이버 플레이스</b><small>리뷰·영업 정보</small></span>→</a>

@@ -292,3 +292,4 @@ a.rcard{text-decoration:none;color:inherit;cursor:pointer}a.rcard:hover{border-c
 #rlist .rcard p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.bmark .sf{animation:none}}
 #rlist .rcard{text-align:left;align-items:stretch}#rlist .rcard .top{justify-content:space-between}
+.mq-tr{align-items:flex-start}

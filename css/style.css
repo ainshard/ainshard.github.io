@@ -277,7 +277,7 @@ body:has(#nav-tog:checked) .fsns{display:none}
 @media(max-width:600px){.ba3{grid-template-columns:1fr}.pt-g{grid-template-columns:1fr;padding:0 14px}.ptbl summary{padding:16px}.ptbl .pt-h,.ptbl .pt-f{margin-left:16px;margin-right:16px}.card.svc h3,.card.svc .pr{font-size:17px}.g5>:last-child .cim{aspect-ratio:2/1}.g5>:last-child .cimg{aspect-ratio:auto;height:100%}}
 @media(prefers-reduced-motion:reduce){.card.ps .sq img,.card.svc .cimg,.card .more{transition:none}}
 /* 2차 수정 2026-12-12: 6단계 카드·전후 슬라이더·후기 링크·헤더 아이콘 */
-.brand .bmark{display:block;height:32px;width:auto;flex:none}
+.brand .bmark{display:block;height:32px;width:auto;flex:none;overflow:visible}
 .steps6{margin-top:36px}
 .card.ps{padding:14px 14px 26px}.card.ps .sq{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:14px;margin-bottom:20px}
 .card.ps .sq img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}.card.ps:hover .sq img{transform:scale(1.03)}
@@ -286,3 +286,9 @@ body:has(#nav-tog:checked) .fsns{display:none}
 a.rcard{text-decoration:none;color:inherit;cursor:pointer}a.rcard:hover{border-color:var(--em)}a.rcard:hover .who::after{content:" · 원문 보기 →";color:var(--emd);font-weight:700}
 .rvnote{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
 @media(max-width:600px){.brand .bmark{height:26px}.steps6{gap:12px;grid-template-columns:1fr 1fr}.card.ps{padding:10px 10px 18px}.card.ps .sq{margin-bottom:14px}.card.ps .ic{width:40px;height:40px;font-size:14px;margin:0 6px 10px}.card.ps h3{font-size:17px;margin-left:6px;margin-right:6px}.card.ps p{font-size:14px;margin-left:6px;margin-right:6px}}
+/* 3차 2026-12-12: 소파 아이콘 반짝(글자 반짝과 같은 7초 주기)·네이버 후기 전체 */
+.bmark .sf{animation:sfg 7s linear infinite}
+@keyframes sfg{0%,26%{filter:none;stroke:#5bb8de}31%{filter:drop-shadow(0 0 5px #a5e3ff);stroke:#bfeaff}40%,100%{filter:none;stroke:#5bb8de}}
+#vlist .rcard p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.bmark .sf{animation:none}}
+#vlist .rcard{text-align:left;align-items:stretch}#vlist .rcard .top{justify-content:space-between}

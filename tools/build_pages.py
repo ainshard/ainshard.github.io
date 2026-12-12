@@ -85,7 +85,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="hd"><div class="pill">
-<a class="brand" href="index.html"><img class="bmark" src="img/mark.png" alt="" width="47" height="32"><svg class="wm" viewBox="0 0 154 36" width="137" height="32" aria-hidden="true" focusable="false"><defs><clipPath id="wm-a"><text x="0" y="28">클린</text><text x="68" y="28">솔루션</text></clipPath><clipPath id="wm-k"><text x="0" y="28">클린</text></clipPath><clipPath id="wm-s"><text x="68" y="28">솔루션</text></clipPath><linearGradient id="wm-g" gradientUnits="userSpaceOnUse" x1="-44" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><path id="wm-w" d="M-400 -6H0q9 6 0 12t0 12t0 12t0 12t0 12H-400z"/></defs><text class="wk" x="0" y="28">클린</text><text x="68" y="28" fill="#10b981">솔루션</text><g clip-path="url(#wm-a)"><use class="wc" href="#wm-w" fill="url(#wm-g)"/></g><g class="wl"><g clip-path="url(#wm-k)"><use href="#wm-w" fill="#fff"/></g><g clip-path="url(#wm-s)"><use href="#wm-w" fill="#10b981"/></g></g><g class="sp" fill="#fbbf24"><g transform="translate(51 5)"><g class="s1"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(20 3)"><g class="s2"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(15 27)"><g class="s3"><path d="M0-7Q1.3-1.3 7 0Q1.3 1.3 0 7Q-1.3 1.3-7 0Q-1.3-1.3 0-7z"/></g></g></g></svg><span class="sr-only">클린솔루션</span></a>
+<a class="brand" href="index.html"><svg class="bmark" viewBox="0 0 50 36" width="44" height="32" aria-hidden="true" focusable="false"><g class="sf" fill="none" stroke="#5bb8de" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7a3.5 3.5 0 0 1 3.5-3.5h19A3.5 3.5 0 0 1 38 14v7"/><rect x="5" y="18" width="8" height="12" rx="3"/><rect x="37" y="18" width="8" height="12" rx="3"/><path d="M13 25h24M13 30h24M9 30v3M41 30v3"/></g><g class="sp" fill="#7cc9ea"><g transform="translate(25 4)"><g class="s1"><path d="M0-4Q.7-.7 4 0Q.7.7 0 4Q-.7.7-4 0Q-.7-.7 0-4z"/></g></g><g transform="translate(17 6)"><g class="s2"><path d="M0-2.6Q.5-.5 2.6 0Q.5.5 0 2.6Q-.5.5-2.6 0Q-.5-.5 0-2.6z"/></g></g><g transform="translate(33 6)"><g class="s3"><path d="M0-2.6Q.5-.5 2.6 0Q.5.5 0 2.6Q-.5.5-2.6 0Q-.5-.5 0-2.6z"/></g></g></g></svg><svg class="wm" viewBox="0 0 154 36" width="137" height="32" aria-hidden="true" focusable="false"><defs><clipPath id="wm-a"><text x="0" y="28">클린</text><text x="68" y="28">솔루션</text></clipPath><clipPath id="wm-k"><text x="0" y="28">클린</text></clipPath><clipPath id="wm-s"><text x="68" y="28">솔루션</text></clipPath><linearGradient id="wm-g" gradientUnits="userSpaceOnUse" x1="-44" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><path id="wm-w" d="M-400 -6H0q9 6 0 12t0 12t0 12t0 12t0 12H-400z"/></defs><text class="wk" x="0" y="28">클린</text><text x="68" y="28" fill="#10b981">솔루션</text><g clip-path="url(#wm-a)"><use class="wc" href="#wm-w" fill="url(#wm-g)"/></g><g class="wl"><g clip-path="url(#wm-k)"><use href="#wm-w" fill="#fff"/></g><g clip-path="url(#wm-s)"><use href="#wm-w" fill="#10b981"/></g></g><g class="sp" fill="#fbbf24"><g transform="translate(51 5)"><g class="s1"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(20 3)"><g class="s2"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(15 27)"><g class="s3"><path d="M0-7Q1.3-1.3 7 0Q1.3 1.3 0 7Q-1.3 1.3-7 0Q-1.3-1.3 0-7z"/></g></g></g></svg><span class="sr-only">클린솔루션</span></a>
 <input type="checkbox" id="nav-tog" class="nav-tog" hidden><label for="nav-tog" class="burger" role="button" aria-label="메뉴"><i></i><i></i></label>
 <nav class="nav" aria-label="주요 메뉴">{nav}{SNS_NAV}<a class="cta" href="{BK}" target="_blank" rel="noopener">예약하기</a></nav>
 </div></header>
@@ -225,7 +225,6 @@ PR_QS=[('부산 매트리스 청소 가격은 얼마인가요?','건식+습식+�
 ('출장비가 따로 있나요?','없습니다. 표의 금액은 출장비가 포함된 금액입니다.')]
 PRQA=_qa_html(PR_QS,'부산 매트리스 청소·부산 소파 청소 가격, 한눈에 정리','PRICE ANSWER')
 pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jpg" alt="매트리스 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">PRICING</p><h1>투명한 <em>정찰제</em> 가격표</h1><p class="lead">부산 매트리스 청소·부산 소파 청소 2026년 기준 가격표입니다. 모든 작업에 UV-C 살균, 피톤치드 기본 제공.</p></div></section>
-{PRQA}
 <section><div class="wrap"><div class="rv"><div class="tabs" role="tablist" data-tabs>{btn}</div>{panels}</div>
 <p class="cap rv" style="font-size:15px;margin-top:24px">표의 금액은 출장비가 포함된 금액이며, 오염 정도에 따른 추가금은 없습니다.</p>
 <div class="guide3">
@@ -237,6 +236,7 @@ pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jp
 <ul class="gl"><li>예) 가장 긴 변이 1.8m → <b>2m 이내</b> 요금</li><li>예) 가장 긴 변이 4.2m → <b>5m 이내</b> 요금</li><li>5m를 넘거나 모양이 특이하면 전화로 문의해 주세요.</li></ul></div>
 </div>
 <div class="guide" style="margin-top:22px"><div class="card feat rv"><h3>애매하면 전화로 문의</h3><p>측정이 어렵거나 구성이 특이하다면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.</p><a class="btn light" style="margin-top:18px" href="tel:01080486321">전화 문의</a></div></div></div></section>
+{PRQA}
 {band()}'''
 def _offers():
     out=[]
@@ -261,10 +261,18 @@ def _rev_ld():
             if m: out.append({"@type":"Review","reviewBody":m.group(1),"author":{"@type":"Person","name":m.group(2)},"datePublished":m.group(3),"reviewRating":{"@type":"Rating","ratingValue":m.group(4),"bestRating":"5"},"itemReviewed":{"@type":"LocalBusiness","name":LB["name"]}})
     return out
 RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"]}
+# 네이버 플레이스 방문자 후기 전체(data/naver_reviews.json, 수집 스크립트 ../naver_reviews_fetch.cjs)
+NVR=json.load(open('data/naver_reviews.json',encoding='utf-8'))
+def _nvcard(r):
+    b=_h.escape(r['body']).replace('\n','<br>')
+    return f'<a class="rcard post nv" href="{_h.escape(r["url"])}" target="_blank" rel="noopener" aria-label="네이버 실제 후기 보기: {_h.escape(r["nick"])}"><div class="top"><span class="ch">네이버</span><span class="stars">★★★★★</span></div><p>{b}</p><div class="who">{_h.escape(r["nick"])} · {r["date"]}</div></a>'
+NVALL=(f'''<div id="nvall" style="margin-top:96px"><p class="eyebrow rv">NAVER PLACE</p><h2 class="rv">네이버 플레이스 방문자 후기 전체 <small style="font-size:16px;color:var(--muted)">{len(NVR['reviews'])}건 · 평점 5.0</small></h2><p class="sub rv">카드를 클릭하시면 네이버에 남겨주신 원문이 열립니다. ({NVR['updated']} 기준)</p>
+<div class="grid g3" id="vlist">'''+''.join(_nvcard(r) for r in NVR['reviews'])+'''</div><nav class="pager" id="vpager" aria-label="네이버 후기 페이지"></nav></div>''')
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
 <section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p></div>{MQ}</section>
 <section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
 <div class="grid g3" id="rlist">{''.join(rcard(x," rv in") for x in reviews_all())}</div>
+{NVALL}
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''
 open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv,extra=ld(RVLD)))

@@ -12,7 +12,7 @@
 - [케어 공정](https://clean-solution.co.kr/services.html): 6단계 공정 설명과 자주 묻는 질문
 - [가격 안내](https://clean-solution.co.kr/pricing.html): 품목·크기별 정찰제 가격표, 소파 길이 재는 법, 건조 시간
 - [고객 후기](https://clean-solution.co.kr/reviews.html): 네이버 플레이스·당근·숨고 후기
-- [대표 작업 사례](https://clean-solution.co.kr/cases.html): 오염 종류별 실제 현장 6건과 관리 팁(Q&A)
+- [대표 작업 사례](https://clean-solution.co.kr/news.html#best): 오염 종류별 실제 현장 6건과 관리 팁(Q&A)
 - [작업 내역](https://clean-solution.co.kr/news.html): 블로그 작업 사례 목록
 
 ## 외부 채널

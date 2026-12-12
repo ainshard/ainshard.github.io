@@ -8,7 +8,7 @@ a{color:inherit}img{max-width:100%}
 .hd{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
 .pill{pointer-events:auto;max-width:1080px;margin:0 auto;width:calc(100% - 28px);height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 10px 0 22px;border-radius:99px;background:rgba(13,23,20,.62);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px -18px rgba(0,0,0,.55);transition:background .3s}
 .hd.sc .pill{background:rgba(13,23,20,.86)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:3px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 .brand b{color:var(--em)}.brand .wm{display:block;overflow:visible;height:32px;width:auto;font:800 28px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.brand .wk{fill:#8b6a4f}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sp .s1,.sp .s2,.sp .s3{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0)}.sp .s1{animation:spk 7s linear infinite}.sp .s2{animation:spk 7s linear infinite .25s}.sp .s3{animation:spk 7s linear infinite 1.05s}

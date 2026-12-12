@@ -38,10 +38,10 @@
  var cs=$('#cs');if(cs){var cards=$$('.cs-card',cs),dots=$$('.cs-dots i',cs),top=0,tm;
   function lay(){cards.forEach(function(c,i){c.dataset.p=(i-top+cards.length)%cards.length});dots.forEach(function(d,i){d.classList.toggle('on',i==top)})}
   function mv(n){top=(top+n+cards.length)%cards.length;lay()}
-  function auto(){clearInterval(tm);if(!reduce)tm=setInterval(function(){mv(1)},6000)}
+  function auto(){clearInterval(tm);if(!reduce&&!cs.contains(document.activeElement))tm=setInterval(function(){mv(1)},6000)}
   $$('[data-cs]',cs).forEach(function(b){b.addEventListener('click',function(){mv(b.dataset.cs=='next'?1:-1);auto()})});
   cards.forEach(function(c,i){c.addEventListener('click',function(e){if(c.dataset.p!='0'){e.preventDefault();top=i;lay();auto()}})});
-  cs.addEventListener('mouseenter',function(){clearInterval(tm)});cs.addEventListener('mouseleave',auto);lay();auto()}
+  cs.addEventListener('mouseenter',function(){clearInterval(tm)});cs.addEventListener('mouseleave',auto);cs.addEventListener('focusin',function(){clearInterval(tm)});cs.addEventListener('focusout',auto);lay();auto()}
  // reviews (HTML은 이미 렌더됨 — JS는 움직임·필터만 보강)
  var mq=$('#mq');
  if(mq){var vp=$('.mq-vp',mq),tr=$('#mqtr');
@@ -58,5 +58,5 @@
   if(reduce&&pb){pb.setAttribute('aria-pressed',true);pb.textContent='재생'}
   requestAnimationFrame(step)}
  var rl=$('#rlist');
- if(rl)$$('.filters button').forEach(function(b){b.addEventListener('click',function(){$$('.filters button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');$$('.rcard',rl).forEach(function(k){k.hidden=!(b.dataset.f=='all'||k.dataset.ch==b.dataset.f)})})});
+ if(rl)$$('.filters button').forEach(function(b){b.addEventListener('click',function(){$$('.filters button').forEach(function(z){z.classList.remove('on');z.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');$$('.rcard',rl).forEach(function(k){k.hidden=!(b.dataset.f=='all'||k.dataset.ch==b.dataset.f)})})});
 })();

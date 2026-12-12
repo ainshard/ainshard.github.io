@@ -72,7 +72,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <meta name="theme-color" content="#0d1714">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/favicon-180.png">
 <link rel="canonical" href="https://clean-solution.co.kr/{"" if fn=="index.html" else fn}">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css"><noscript><style>.panel{{display:block}}.panel.faq{{display:grid}}</style></noscript>
 {ld(LB)}
 {extra}
 </head>
@@ -111,7 +111,7 @@ IDX_QS=[('부산 매트리스 청소 가격은 얼마인가요?','싱글·슈퍼
 ('청소 후 얼마나 지나야 마르나요?','소재·실내 습도·계절에 따라 다르지만 일반적으로 반나절~하루입니다. 환기와 선풍기·제습기를 함께 쓰면 빨라집니다.'),
 ('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 강서구·사하구·해운대구·수영구·동래구·부산진구·연제구 등 부산 전역과 김해시를 방문합니다.')]
 IDXQA=_qa_html(IDX_QS,'부산 매트리스 청소·부산 소파 청소, 핵심만 먼저 답해드립니다')+f'''<section class="qa"><div class="wrap"><p class="eyebrow rv">BY THE NUMBERS</p><h2 class="rv">숫자로 보는 클린솔루션 케어</h2><ul class="gl rv"><li><b>6단계</b> 공정: UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드 연무</li><li><b>분당 40,000번</b> 진동 흡입으로 섬유 속 먼지를 먼저 회수</li><li><b>0원</b> 스팀 추가금 (고온 스팀 포함 정찰제)</li><li><b>★5.0 · {REVTOTAL}+</b> 네이버 플레이스 평점과 리뷰 수</li><li><b>4개 품목</b> 매트리스·패브릭 소파·가죽 소파·카페트, 가격 25,000원~210,000원</li><li><b>반나절~하루</b> 일반적인 건조 시간</li></ul></div></section>'''
-MQ=f'''<div class="mq rv" id="mq" aria-label="고객 후기 가로 슬라이드"><div class="mq-vp" tabindex="0"><div class="mq-tr" id="mqtr">{''.join(rcard(x) for x in reviews_all())}</div></div><div class="wrap"><div class="mq-ctl"><button type="button" data-mq="prev" aria-label="이전 후기">←</button><button type="button" data-mq="next" aria-label="다음 후기">→</button><button type="button" class="pp" data-mq="pp" aria-pressed="false">일시정지</button></div></div></div>'''
+MQ=f'''<div class="mq rv" id="mq" role="region" aria-label="고객 후기 가로 슬라이드"><div class="mq-vp" tabindex="0"><div class="mq-tr" id="mqtr">{''.join(rcard(x) for x in reviews_all())}</div></div><div class="wrap"><div class="mq-ctl"><button type="button" data-mq="prev" aria-label="이전 후기">←</button><button type="button" data-mq="next" aria-label="다음 후기">→</button><button type="button" class="pp" data-mq="pp" aria-pressed="false">일시정지</button></div></div></div>'''
 idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" alt="클린솔루션 소파 스팀청소 작업 현장"><div class="wrap">
 <div class="st">
 <p class="eyebrow">PREMIUM HOME CARE · 부산·김해</p>
@@ -120,10 +120,10 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 <div class="row"><a class="btn" href="{BK}" target="_blank" rel="noopener">네이버로 예약하기</a><a class="btn ghost" href="tel:01080486321">전화 문의</a></div>
 <ul class="pts"><li><b>자외선</b> 살균</li><li>오염진단</li><li>건식</li><li>습식</li><li><b>고온</b> 스팀</li><li>피톤치드 연무</li></ul>
 </div>
-<div class="cs" id="cs" aria-roledescription="카드 스택" aria-label="작업 사례와 공정 비교">
+<div class="cs" id="cs" role="region" aria-roledescription="카드 스택" aria-label="작업 사례와 공정 비교">
 <div class="cs-stage">
 <article class="cs-card" data-p="0"><span class="cs-tag">작업 사례</span><h3 data-post="0">{news_card_txt(0)[0]}</h3><p data-date="0">{news_card_txt(0)[1]}</p><a class="more" data-link="0" href="{news_card_txt(0)[2]}" target="_blank" rel="noopener">후기 보러가기 →</a></article>
-<article class="cs-card dark" data-p="1"><span class="cs-tag">BEFORE · AFTER</span><h3>청소 전후, 사진으로 확인하세요</h3><div class="cmp" role="group" aria-label="매트리스 청소 전후 사진 비교"><div class="pane b"><img src="img/mat2_before.jpg" alt="매트리스 청소 전"></div><div class="pane a"><img src="img/mat2_after.jpg" alt="매트리스 청소 후"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="비교 슬라이더"></div><p style="font-size:12.5px">실제 작업 사진 · 매트리스</p></article>
+<article class="cs-card dark" data-p="1"><span class="cs-tag">BEFORE · AFTER</span><h3>청소 전후, 사진으로 확인하세요</h3><div class="cmp" role="group" aria-label="매트리스 청소 전후 사진 비교"><div class="pane b"><img src="img/mat2_before.jpg" alt="매트리스 청소 전" loading="lazy"></div><div class="pane a"><img src="img/mat2_after.jpg" alt="매트리스 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="비교 슬라이더"></div><p style="font-size:12.5px">실제 작업 사진 · 매트리스</p></article>
 <article class="cs-card" data-p="2"><span class="cs-tag">작업 사례</span><h3 data-post="1">{news_card_txt(1)[0]}</h3><p data-date="1">{news_card_txt(1)[1]}</p><a class="more" data-link="1" href="{news_card_txt(1)[2]}" target="_blank" rel="noopener">후기 보러가기 →</a></article>
 </div>
 <div class="cs-ctl"><button type="button" data-cs="prev" aria-label="이전 카드">←</button><button type="button" data-cs="next" aria-label="다음 카드">→</button><div class="cs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
@@ -226,11 +226,11 @@ pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jp
 <section><div class="wrap"><div class="rv"><div class="tabs" role="tablist" data-tabs>{btn}</div>{panels}</div>
 <p class="cap rv" style="font-size:15px;margin-top:24px">표의 금액은 출장비가 포함된 금액이며, 오염 정도에 따른 추가금은 없습니다.</p>
 <div class="guide3">
-<div class="card rv"><div class="ic">📏</div><h3>소파 길이 재는 법</h3><p>팔걸이 <b>바깥쪽 끝에서 끝</b>까지 가장 넓은 가로 길이를 줄자로 재주세요.</p>
+<div class="card rv"><div class="ic" aria-hidden="true">📏</div><h3>소파 길이 재는 법</h3><p>팔걸이 <b>바깥쪽 끝에서 끝</b>까지 가장 넓은 가로 길이를 줄자로 재주세요.</p>
 <ul class="gl"><li><b>카우치·코너형</b>: 본체 가로 + 튀어나온 부분(카우치) 길이를 합산한 길이로 안내드려요.</li><li>1인 ~0.8m · 2인 ~1.5m · 3인 ~2.0m · 4인 ~2.5m · 5인 ~3.0m · 6인 ~3.5m</li></ul></div>
-<div class="card rv" style="--d:.08s"><div class="ic">💧</div><h3>예상 건조 시간</h3><p>습식·고온 스팀 케어 후 잔여 수분을 최대한 회수해 드린 뒤 <b>자연 건조</b>합니다.</p>
+<div class="card rv" style="--d:.08s"><div class="ic" aria-hidden="true">💧</div><h3>예상 건조 시간</h3><p>습식·고온 스팀 케어 후 잔여 수분을 최대한 회수해 드린 뒤 <b>자연 건조</b>합니다.</p>
 <ul class="gl"><li>일반적으로 <b>반나절~하루</b> 정도 걸려요. (소재·실내 습도·계절에 따라 차이가 있습니다)</li><li>창문 환기, 선풍기·제습기를 함께 쓰시면 건조가 빨라져요.</li></ul></div>
-<div class="card rv" style="--d:.16s"><div class="ic">🧶</div><h3>카페트 길이 기준</h3><p>가격표의 <b>1m ~ 5m 이내</b>는 카페트의 <b>가장 긴 변</b> 기준으로 산정해요.</p>
+<div class="card rv" style="--d:.16s"><div class="ic" aria-hidden="true">🧶</div><h3>카페트 길이 기준</h3><p>가격표의 <b>1m ~ 5m 이내</b>는 카페트의 <b>가장 긴 변</b> 기준으로 산정해요.</p>
 <ul class="gl"><li>예) 가장 긴 변이 1.8m → <b>2m 이내</b> 요금</li><li>예) 가장 긴 변이 4.2m → <b>5m 이내</b> 요금</li><li>5m를 넘거나 모양이 특이하면 전화로 문의해 주세요.</li></ul></div>
 </div>
 <div class="guide" style="margin-top:22px"><div class="card feat rv"><h3>애매하면 전화로 문의</h3><p>측정이 어렵거나 구성이 특이하다면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.</p><a class="btn light" style="margin-top:18px" href="tel:01080486321">전화 문의</a></div></div></div></section>
@@ -260,7 +260,7 @@ def _rev_ld():
 RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","bestRating":"5","reviewCount":str(REVTOTAL)},"review":_rev_ld()}
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
 <section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">핵심 문장은 형광펜으로 표시했어요.</p></div>{MQ}</section>
-<section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
+<section><div class="wrap"><div class="filters rv"><button type="button" class="on" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="naver" aria-pressed="false">네이버</button><button type="button" data-f="daangn" aria-pressed="false">당근</button><button type="button" data-f="soomgo" aria-pressed="false">숨고</button></div>
 <div class="grid g3" id="rlist">{''.join(rcard(x," rv in") for x in reviews_all())}</div>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''
@@ -324,7 +324,13 @@ def _webp(path, hero=False):
         im.save(out, 'WEBP', quality=62)
         _cache[(path, hero)] = out
     return _cache[(path, hero)]
+def _imgattr(m):
+    t = m.group(0); s = _re.search(r'\ssrc="(img/w/[^"]+)"', t)
+    if not s or ' width=' in t: return t
+    with _Im.open(s.group(1)) as im: w, h = im.size
+    return t[:4] + f' width="{w}" height="{h}"' + (' fetchpriority="high"' if 'hero-bg' in t else ' decoding="async"') + t[4:]
 for _f in ('index.html', 'services.html', 'pricing.html', 'reviews.html', 'news.html', 'cases.html'):
     _h = open(_f, encoding='utf-8').read()
     _h = _re.sub(r'(<img\b[^>]*?\ssrc=")(img/[^"]+)(")', lambda m: m.group(1) + _webp(m.group(2), 'hero-bg' in m.group(1)) + m.group(3), _h)
+    _h = _re.sub(r'<img\b[^>]*>', _imgattr, _h)
     open(_f, 'w', encoding='utf-8').write(_h)

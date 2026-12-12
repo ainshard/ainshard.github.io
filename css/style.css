@@ -298,3 +298,9 @@ a.rcard{text-decoration:none;color:inherit;cursor:pointer}a.rcard:hover{border-c
 .mq .rcard p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .pnote{margin:0 0 22px;padding:14px 20px;border-radius:14px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:16.5px}.pnote b{color:var(--emd);font-weight:800}
 .hlg{color:var(--emd);font-weight:800}
+/* 2026-12-12 형원님: 홈 가격표 윗선 튀어나옴·줄바꿈, 로고 크게·가운데, 메뉴 글자 키움 */
+.pt-g table{border-collapse:separate;border-spacing:0}.pt-g th,.pt-g td{border-top:0}.pt-g th{white-space:nowrap}
+@media(min-width:601px) and (max-width:1300px){.pt-g th,.pt-g td{padding:9px 10px;font-size:14.5px}}
+.brand .bmark{height:36px}.brand .wm{height:36px}
+.nav a{font-size:16.5px}
+@media(max-width:600px){.brand .bmark,.brand .wm{height:30px}}

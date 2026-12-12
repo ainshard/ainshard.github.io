@@ -44,15 +44,15 @@ def reviews_all():
 RVURL={'naver':'https://m.place.naver.com/place/2029701200/review/visitor'}
 RVURL.update({c['id']:c['url'] for c in REV['channels'] if c['id']!='naver'})
 # 네이버 개별 후기 고유 주소(플레이스 리뷰 ID, 2026-12-12 확인). 없는 후기는 리뷰 목록으로.
-NVREV={'구구콘브65':'6b1a5119ea703b15293221fe','지어어':'6b0ce61e5c96e1686f894ad9','jye':'6b0f4d760cefc54122f8ccf4'}
-def rvurl(i,who):
+NVREV=next((c.get('links',{}) for c in REV['channels'] if c['id']=='naver'),{})
+def rvurl(i,who,d=''):
     if i=='naver':
-        for k,v in NVREV.items():
-            if who.startswith(k): return 'https://m.place.naver.com/my/review/'+v
+        v=NVREV.get(f'{who}|{d}')
+        if v: return 'https://m.place.naver.com/my/review/'+v
     return RVURL.get(i,'reviews.html')
 def rcard(x,extra='',attr=''):
     i,ch,t,who,d=x
-    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
+    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who,d)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
 def news_card_txt(i):
     p=NEWS[i]; return _h.escape(p['title']),_h.escape(p['date']+' · '+p['kind']),_h.escape(p['url'])
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+'</script>'

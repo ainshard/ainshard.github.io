@@ -238,8 +238,7 @@ PR_QS=[('부산 매트리스 청소 가격은 얼마인가요?','건식+습식+�
 ('출장비가 따로 있나요?','없습니다. 표의 금액은 출장비가 포함된 금액입니다.')]
 PRQA=_qa_html(PR_QS,'부산 매트리스 청소·부산 소파 청소 가격, 한눈에 정리','PRICE ANSWER')
 pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jpg" alt="매트리스 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">PRICING</p><h1>투명한 <em>정찰제</em> 가격표</h1><p class="lead">부산 매트리스 청소·부산 소파 청소 2026년 기준 가격표입니다. 모든 작업에 UV-C 살균, 피톤치드 기본 제공.</p></div></section>
-<section><div class="wrap"><div class="rv"><div class="tabs" role="tablist" data-tabs>{btn}</div>{panels}</div>
-<p class="cap rv" style="font-size:15px;margin-top:24px">표의 금액은 출장비가 포함된 금액이며, 오염 정도에 따른 추가금은 없습니다.</p>
+<section><div class="wrap"><p class="pnote rv">표의 금액은 <b>출장비 포함</b> 금액이며, <b>오염 정도에 따른 추가금은 없습니다.</b></p><div class="rv"><div class="tabs" role="tablist" data-tabs>{btn}</div>{panels}</div>
 <div class="guide3">
 <div class="card rv"><div class="ic">📏</div><h3>소파 길이 재는 법</h3><p>팔걸이 <b>바깥쪽 끝에서 끝</b>까지 가장 넓은 가로 길이를 줄자로 재주세요.</p>
 <ul class="gl"><li><b>카우치·코너형</b>: 본체 가로 + 튀어나온 부분(카우치) 길이를 합산한 길이로 안내드려요.</li><li>1인 ~0.8m · 2인 ~1.5m · 3인 ~2.0m · 4인 ~2.5m · 5인 ~3.0m · 6인 ~3.5m</li></ul></div>

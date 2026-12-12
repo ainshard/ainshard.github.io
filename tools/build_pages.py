@@ -260,7 +260,7 @@ def _rev_ld():
             m=re.match(r'^“?(.*?)”?\s—\s(.+?)\s·\s(\d{4}-\d\d-\d\d)\s·\s★([\d.]+)',x)
             if m: out.append({"@type":"Review","reviewBody":m.group(1),"author":{"@type":"Person","name":m.group(2)},"datePublished":m.group(3),"reviewRating":{"@type":"Rating","ratingValue":m.group(4),"bestRating":"5"},"itemReviewed":{"@type":"LocalBusiness","name":LB["name"]}})
     return out
-RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","bestRating":"5","reviewCount":str(REVTOTAL)},"review":_rev_ld()}
+RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"]}
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
 <section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p></div>{MQ}</section>
 <section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>

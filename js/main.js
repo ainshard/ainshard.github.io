@@ -33,7 +33,13 @@
   function go(i){bs.forEach(function(b,j){b.setAttribute('aria-selected',j==i)});ps.forEach(function(p,j){p.classList.toggle('on',j==i)})}
   bs.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});go(0)});
  // compare
- $$('.cmp').forEach(function(c){var r=$('input',c);r.addEventListener('input',function(){c.style.setProperty('--p',r.value+'%')})});
+ $$('.cmp').forEach(function(c){var r=$('input',c),on=c.classList.contains('auto')&&!reduce,t0=0,vis=false;
+  r.addEventListener('input',function(){on=false;c.style.setProperty('--p',r.value+'%')});
+  if(!on)return;['pointerdown','touchstart','focusin'].forEach(function(e){c.addEventListener(e,function(){on=false},{passive:true})});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(c);else vis=true;
+  // 전후 사진 자동 왕복(약 4.5초 주기), 손잡이를 만지면 멈춤
+  function sw(ts){if(!on)return;if(vis){if(!t0)t0=ts;var v=50+38*Math.sin((ts-t0)/4500*2*Math.PI);c.style.setProperty('--p',v+'%');r.value=v}requestAnimationFrame(sw)}
+  requestAnimationFrame(sw)});
  // card stack
  var cs=$('#cs');if(cs){var cards=$$('.cs-card',cs),dots=$$('.cs-dots i',cs),top=0,tm;
   function lay(){cards.forEach(function(c,i){c.dataset.p=(i-top+cards.length)%cards.length});dots.forEach(function(d,i){d.classList.toggle('on',i==top)})}
@@ -45,7 +51,7 @@
  // reviews (HTML은 이미 렌더됨 — JS는 움직임·필터만 보강)
  var mq=$('#mq');
  if(mq){var vp=$('.mq-vp',mq),tr=$('#mqtr');
-  $$('.rcard',tr).map(function(c){var z=c.cloneNode(true);z.setAttribute('aria-hidden','true');return z}).forEach(function(z){tr.appendChild(z)});
+  $$('.rcard',tr).map(function(c){var z=c.cloneNode(true);z.setAttribute('aria-hidden','true');z.setAttribute('tabindex','-1');return z}).forEach(function(z){tr.appendChild(z)});
   var pos=0,hold=false,paused=reduce,pb=$('[data-mq="pp"]',mq),tmo;
   function half(){return tr.scrollWidth/2}
   function sync(){pos=vp.scrollLeft}

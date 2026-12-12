@@ -1,5 +1,6 @@
 import re,os,json
 os.chdir('/home/ubuntu/ai-studio/site_clean_solution_work/repo')
+import hashlib as _hl; CSSV=_hl.md5(open('css/style.css','rb').read()).hexdigest()[:8]  # 캐시 무효화(형원님 2026-12-12: 발행 후 화면 안 바뀜)
 BK='https://booking.naver.com/booking/13/bizes/1701528'
 VER='<meta name="business-profile-verification" content="1IsJrJ72BEPwMk8QyOMPv__3uKU5G9s9trcU1wVb_5I"><meta name="naver-site-verification" content="e8f8cdb29af5e98bee598ea197807dca4ca594b0" />'
 NAV=[('index.html','홈'),('services.html','케어 공정'),('pricing.html','가격'),('reviews.html','후기'),('news.html','소식')]
@@ -91,7 +92,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <meta name="theme-color" content="#0d1714">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/favicon-180.png">
 <link rel="canonical" href="https://clean-solution.co.kr/{"" if fn=="index.html" else fn}">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={CSSV}">
 {ld(LB)}
 {extra}
 </head>

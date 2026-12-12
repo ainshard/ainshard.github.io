@@ -125,7 +125,7 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 <div class="st">
 <p class="eyebrow">PREMIUM HOME CARE · 부산·김해</p>
 <h1>매일 닿는 가구,<br><em>관리의 깊이</em>를<br>바꾸다.</h1>
-<p class="lead">매트리스·소파·카페트를 방문하여 청소합니다.<br>얼룩과 냄새는 덜어내고 집먼지진드기는 살균합니다.</p>
+<p class="lead">매트리스·소파·카페트를 방문하여 청소합니다.<br>얼룩과 냄새는 덜어내고 집먼지진드기를 케어합니다.</p>
 <ul class="chk"><li>가격표 금액 그대로, 출장비 포함</li><li>스팀·오염 정도로 붙는 추가금 없음</li><li>부산 전역·김해 방문</li></ul>
 <div class="row"><a class="btn" href="{BK}" target="_blank" rel="noopener">네이버로 예약하기</a><a class="btn ghost" href="tel:01080486321">전화 문의</a></div>
 <p class="rate"><b>★5.0</b> 네이버 플레이스 · 리뷰 {REVTOTAL}+건 · <b>★5.0</b> 숨고</p>
@@ -146,7 +146,7 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 {IDXQA}
 <section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px">
 <div class="rv"><p class="eyebrow">BRAND STORY</p><h2>매일 닿는 일상의 공간을,<br><em>처음처럼</em></h2></div>
-<div class="rv"><p class="lead" style="margin:0 0 16px">침대와 소파, 카페트는 하루 중 가장 오래 몸이 닿는 곳입니다. 클린솔루션은 그 공간을 처음처럼, 더 깨끗하게 되돌리는 일을 합니다.</p><p style="margin:0 0 16px">얼룩과 냄새는 덜어내고, 집먼지진드기는 살균합니다. 건식으로 먼지를 걷어내고 습식 세척과 고온 스팀, 피톤치드 마무리까지, 보이지 않는 곳까지 정리하는 것이 저희의 방식입니다.</p><p style="margin:0;color:var(--muted)">특수장비를 사용하는 전문가가 직접 부산·김해 전 지역으로 찾아갑니다.</p></div>
+<div class="rv"><p class="lead" style="margin:0 0 16px">침대와 소파, 카페트는 하루 중 가장 오래 몸이 닿는 곳입니다. 클린솔루션은 그 공간을 처음처럼, 더 깨끗하게 되돌리는 일을 합니다.</p><p style="margin:0 0 16px">얼룩과 냄새는 덜어내고, 집먼지진드기를 케어합니다. 건식으로 먼지를 걷어내고 습식 세척과 고온 스팀, 피톤치드 마무리까지, 보이지 않는 곳까지 정리하는 것이 저희의 방식입니다.</p><p style="margin:0;color:var(--muted)">특수장비를 사용하는 전문가가 직접 부산·김해 전 지역으로 찾아갑니다.</p></div>
 </div></div></section>
 
 '''+PROC+f'''<section><div class="wrap">
@@ -156,7 +156,7 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 <div class="card feat rv"><div class="ic">01</div><h3>스팀 풀코스 정찰제</h3><p>고온 스팀을 옵션으로 쪼개지 않습니다. 추가금 없이 진행합니다.</p></div>
 <div class="card rv" style="--d:.08s"><div class="ic">02</div><h3>단계별 케어</h3><p>체계적으로 오염물을 제거합니다.</p></div>
 <div class="card rv" style="--d:.16s"><div class="ic">03</div><h3>UV-C 살균 기본</h3><p>모든 작업에 UV-C 살균이 기본으로 들어갑니다.</p></div>
-<div class="card forest rv" style="--d:.24s"><div class="ic">04</div><h3>피톤치드 마무리</h3><p>편백나무 숲처럼 공기까지 정화해 드립니다.</p></div>
+<div class="card forest rv" style="--d:.24s"><div class="ic">04</div><h3>피톤치드 마무리</h3><p>피톤치드 연무로 편백나무향으로 채워드립니다.</p></div>
 </div></div></section>
 
 <section class="dk"><div class="wrap">
@@ -176,11 +176,11 @@ FAQ=[('예약·가격',[('스팀 케어에 추가금이 있나요?','없습니�
 ('지역·방문',[('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 부산·김해 지역을 방문합니다.'),('작업 시간은 얼마나 걸리나요?','2시간 정도 걸립니다. 오염 정도에 따라 더 길어질 수 있습니다.'),('방문 전에 준비할 것이 있나요?','방문 전 보내 드리는 안내 문자에 따라 차량 등록을 해 주시고, 매트리스·소파 위의 커버와 쿠션 등은 미리 정리해 주세요.'),('전화로도 문의할 수 있나요?','가능합니다. 측정이 어렵거나 구성이 특이하면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.')])]
 FAQHTML='<div class="tabs" role="tablist" data-tabs>'+''.join(f'<button role="tab">{c}</button>' for c,_ in FAQ)+'</div>'+''.join('<div class="panel faq">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qs)+'</div>' for _,qs in FAQ)
 FAQLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for _,qs in FAQ for q,a in qs]}
-steps=[('자외선 살균 (UV-C)','자외선으로 표면 살균. 모든 작업에 기본으로 들어갑니다.','BASIC'),('오염진단','작업 전 오염 상태와 소재를 꼼꼼히 확인합니다.','CHECK'),('건식 케어','진동 흡입으로 섬유 속 먼지와 오염물을 먼저 걷어냅니다.','DRY'),('습식 케어','깊이 밴 얼룩과 냄새를 맑은 물이 나올 때까지 반복 세정하고 오염수를 흡입합니다.','UNTIL CLEAR'),('고온 스팀','고온 스팀으로 찌든 때 제거, 살균·소독, 진드기를 줄이는 데 도움을 줍니다. 추가금 없음. (가죽 제외)','NO EXTRA FEE'),('피톤치드 연무','마무리 향까지 기본으로 제공합니다.','BASIC')]
+steps=[('자외선 살균 (UV-C)','자외선으로 표면 살균. 모든 작업에 기본으로 들어갑니다.','BASIC'),('오염진단','작업 전 오염 상태와 소재를 꼼꼼히 확인합니다.','CHECK'),('건식 케어','진동 흡입으로 섬유 속 먼지와 오염물을 먼저 걷어냅니다.','DRY'),('습식 케어','깊이 밴 얼룩과 냄새를 맑은 물이 나올 때까지 반복 세정하고 오염수를 흡입합니다.','UNTIL CLEAR'),('고온 스팀','고온의 수증기로 찌든 때를 불려 걷어냅니다. 추가금 없음. (가죽 제외)','NO EXTRA FEE'),('피톤치드 연무','마무리 향까지 기본으로 제공합니다.','BASIC')]
 tl=''.join(f'<li class="rv" style="--d:{i*.05}s"><div><b>{a}</b><span>{b}</span><br><span class="tag">{c}</span></div></li>' for i,(a,b,c) in enumerate(steps))
 sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" alt="패브릭 소파 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">SERVICE PROCESS</p><h1>눈에 보이는 곳부터,<br><em>속까지</em> 6단계.</h1><p class="lead">UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무. 스팀 추가금 없는 정찰제로 진행하는 부산 매트리스 청소·부산 소파 청소 공정입니다.</p></div></section>
 <section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px"><div class="rv"><p class="eyebrow">BRAND PHILOSOPHY</p><h2>처음처럼,<br>더 깨끗하게.</h2></div><div class="rv"><p class="lead" style="margin:0 0 16px">클린솔루션의 케어는 '매일 닿는 일상의 공간'에서 출발합니다.</p><p style="margin:0">부산 매트리스 청소, 부산 소파 청소(패브릭·가죽), 카페트를 대상으로, 얼룩·냄새 제거와 집먼지진드기 살균을 한 번의 방문에 끝냅니다. 공정을 쪼개 옵션으로 팔지 않고, 필요한 단계를 처음부터 기본으로 담았습니다.</p></div></div></div></section>
-<section><div class="wrap"><p class="eyebrow rv">PROCESS</p><h2 class="rv">케어 공정</h2><p class="sub rv">'스팀케어'는 고온의 스팀으로 찌든 때 제거와 살균·소독, 진드기를 줄이는 데 도움이 됩니다. 상태에 따라 선택 가능한 구성은 가격표를 확인해 주세요.</p><ol class="tl">{tl}</ol></div></section>
+<section><div class="wrap"><p class="eyebrow rv">PROCESS</p><h2 class="rv">케어 공정</h2><p class="sub rv">'스팀케어'는 고온의 수증기로 찌든 때를 불려 걷어냅니다. 상태에 따라 선택 가능한 구성은 가격표를 확인해 주세요.</p><ol class="tl">{tl}</ol></div></section>
 <section class="dk"><div class="wrap"><p class="eyebrow rv">REAL WORK</p><h2 class="rv">실제 작업 사진으로 보는 공정</h2><p class="sub rv">건식·습식·스팀, 세 가지 핵심 공정입니다. 모두 실제 작업 현장 사진이에요.</p>
 <div class="grid g3">
 <article class="card pc rv"><img class="cimg" src="img/dry_vac.jpg" alt="건식 청소 실제 작업" loading="lazy"><div class="ic">건식</div><h3>분당 40,000번 진동</h3><p>먼지를 먼저 털어내 회수합니다. 집진필터·물필터에 걸러진 먼지가 실제로 확인됩니다.</p><div class="mini"><img src="img/dry_filter.jpg" alt="집진필터 회수물" loading="lazy"><img src="img/dry_water.jpg" alt="물필터 회수물" loading="lazy"></div></article>

@@ -42,11 +42,35 @@
   h1, h2, h3, p, blockquote, dd, li { word-break: keep-all; }
   .nav__logo img { height: 28px; width: auto; }
   #results .frame { --ratio: 82%; }
-  #services .frame { --ratio: 112%; }
+  #services .frame { --ratio: 106%; }
+  @media (max-width: 639px) { #services .frame { --ratio: 70%; } }
   .faq h3, .faq p, .footer__legal { overflow-wrap: anywhere; }
   .grid > * { min-width: 0; }
   @media (max-width: 639px) { #reviews .pl-photo > img { aspect-ratio: 4 / 3; height: auto; } }
   .nw { white-space: nowrap; }
+  /* the client's animated wordmark (from the live site), recoloured for the light bar */
+  .nav__logo .wm { display: block; height: 32px; width: auto; overflow: hidden; font: 800 28px/1 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .nav__logo .wk { fill: #8b6a4f; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wm .sp .s1, .wm .sp .s2, .wm .sp .s3 { transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(0); }
+  .wm .sp .s1 { animation: spk 7s linear infinite; } .wm .sp .s2 { animation: spk 7s linear infinite .25s; } .wm .sp .s3 { animation: spk 7s linear infinite 1.05s; }
+  @keyframes spk { 0%,27% { opacity: 0; transform: scale(0) rotate(0); } 30% { opacity: 1; transform: scale(1.3) rotate(25deg); } 34% { opacity: 1; transform: scale(.9) rotate(45deg); } 38%,100% { opacity: 0; transform: scale(0) rotate(60deg); } }
+  .wm .wc { animation: wvC 7s linear infinite; } .wm .wl { animation: wvL 7s linear infinite; } .wm .wl use { animation: wvL2 7s linear infinite; }
+  @keyframes wvC { 0%,10% { transform: translateX(-12px); } 55%,100% { transform: translateX(212px); } }
+  @keyframes wvL { 0%,9% { opacity: 0; } 10%,85% { opacity: 1; } 95%,100% { opacity: 0; } }
+  @keyframes wvL2 { 0%,10% { transform: translateX(-32px); } 55%,100% { transform: translateX(192px); } }
+  @media (prefers-reduced-motion: reduce) { .wm .sp, .wm .wc { display: none; } .wm .wl { animation: none; opacity: 1; } .wm .wl use { animation: none; transform: translateX(192px); } }
+  /* photo-chapters: square photographs (the client's ask): the photo a square at the stage's right on desktop,
+     at its top on a phone, so the chapter panel sits beside or under it instead of on it */
+  main#top [data-moment="photo-chapters"].is-live .mo-ph__stage > .mo-ph__pic { inset: 0 0 0 auto; width: auto; height: 100%; aspect-ratio: 1 / 1; border-radius: var(--r-lg); overflow: hidden; }
+  main#top [data-moment="photo-chapters"].is-live .mo-ph__stage { background: var(--surface); }
+  @media (max-width: 1023px) {
+    main#top [data-moment="photo-chapters"].is-live .mo-ph__stage { background: transparent; border-radius: 0; }
+    main#top [data-moment="photo-chapters"].is-live .mo-ph__stage > .mo-ph__pic { inset: 0 0 auto 0; width: 100%; height: auto; }
+    main#top [data-moment="photo-chapters"].is-live .mo-ph__panel { left: 0; right: 0; bottom: 0; width: auto; box-shadow: 0 -1px 0 var(--line); }
+  }
+  [data-moment="photo-chapters"]:not(.is-live) .mo-ph__pic > img { aspect-ratio: 1 / 1; }
+  .closing__cta > .close__media { min-height: clamp(300px, 42svh, 400px); }
   #reviews .quote + .quote { margin-top: var(--s-7); }
   .footer dl.hours dt { display: flex; align-items: center; min-height: 44px; }
   .footer dl.hours a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -57,7 +81,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"클린솔루션","legalName":"비치움 클린솔루션","url":"https://clean-solution.co.kr/","image":"https://clean-solution.co.kr/img/logo.png","description":"부산·김해 매트리스·소파·카페트 방문 스팀 케어. UV-C 살균, 고온 스팀(추가금 없음), 피톤치드 마무리.","telephone":"+82-10-8048-6321","address":{"@type":"PostalAddress","addressLocality":"강서구 명지동","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":[{"@type":"City","name":"부산광역시"},{"@type":"AdministrativeArea","name":"부산 강서구"},{"@type":"AdministrativeArea","name":"부산 강서구 명지동"},{"@type":"AdministrativeArea","name":"부산 사하구"},{"@type":"AdministrativeArea","name":"부산 해운대구"},{"@type":"AdministrativeArea","name":"부산 수영구"},{"@type":"AdministrativeArea","name":"부산 동래구"},{"@type":"AdministrativeArea","name":"부산 부산진구"},{"@type":"AdministrativeArea","name":"부산 연제구"},{"@type":"City","name":"김해시"}],"priceRange":"₩25,000~₩210,000","sameAs":["https://blog.naver.com/home_care_solution","https://m.place.naver.com/place/2029701200/home","https://www.instagram.com/119sofa/"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부산 매트리스 청소 가격은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"싱글·슈퍼싱글 건식 40,000원, 건식+습식+스팀 80,000원이고, 퀸·더블 45,000원/90,000원, 킹 50,000원/100,000원, 라지킹 60,000원/120,000원입니다. 후면 케어는 추가로 선택할 수 있고, 고온 스팀 추가금은 0원입니다."}},{"@type":"Question","name":"부산 소파 청소 가격은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"패브릭 소파는 건식+습식+스팀 기준 1인(약 0.8m) 60,000원부터 8인 200,000원까지, 가죽 소파는 클리닝+보호크림 기준 1인 70,000원부터 8인 210,000원까지입니다. 소파 가로 길이로 인원수를 정합니다."}},{"@type":"Question","name":"청소는 어떤 순서로 진행하나요?","acceptedAnswer":{"@type":"Answer","text":"UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무, 6단계입니다. 습식은 맑은 물이 나올 때까지 반복하고, 가죽 소파는 스팀 대신 전용 관리로 진행합니다."}},{"@type":"Question","name":"청소 후 얼마나 지나야 마르나요?","acceptedAnswer":{"@type":"Answer","text":"소재·실내 습도·계절에 따라 다르지만 일반적으로 반나절~하루입니다. 환기와 선풍기·제습기를 함께 쓰면 빨라집니다."}},{"@type":"Question","name":"어느 지역까지 방문하나요?","acceptedAnswer":{"@type":"Answer","text":"부산 강서구 명지동을 기반으로 강서구·사하구·해운대구·수영구·동래구·부산진구·연제구 등 부산 전역과 김해시를 방문합니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부산 매트리스 청소 가격은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"싱글·슈퍼싱글 건식 40,000원, 건식+습식+스팀 80,000원이고, 퀸·더블 45,000원/90,000원, 킹 50,000원/100,000원, 라지킹 60,000원/120,000원입니다. 후면 케어는 추가로 선택할 수 있고, 스팀 추가금은 없습니다(모든 케어에 스팀청소가 포함됩니다)."}},{"@type":"Question","name":"부산 소파 청소 가격은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"패브릭 소파는 건식+습식+스팀 기준 1인(약 0.8m) 60,000원부터 8인 200,000원까지, 가죽 소파는 클리닝+보호크림 기준 1인 70,000원부터 8인 210,000원까지입니다. 소파 가로 길이로 인원수를 정합니다."}},{"@type":"Question","name":"청소는 어떤 순서로 진행하나요?","acceptedAnswer":{"@type":"Answer","text":"UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무, 6단계입니다. 습식은 맑은 물이 나올 때까지 반복하고, 가죽 소파는 스팀 대신 전용 관리로 진행합니다."}},{"@type":"Question","name":"청소 후 얼마나 지나야 마르나요?","acceptedAnswer":{"@type":"Answer","text":"소재·실내 습도·계절에 따라 다르지만 일반적으로 반나절~하루입니다. 환기와 선풍기·제습기를 함께 쓰면 빨라집니다."}},{"@type":"Question","name":"어느 지역까지 방문하나요?","acceptedAnswer":{"@type":"Answer","text":"부산 강서구 명지동을 기반으로 강서구·사하구·해운대구·수영구·동래구·부산진구·연제구 등 부산 전역과 김해시를 방문합니다."}}]}</script>
 </head>
 <body>
 <!-- type: service
@@ -66,7 +90,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">본문 바로가기</a>
-    <a class="nav__logo" href="#top"><img src="img/mark.png" alt="" width="52" height="28">클린솔루션</a>
+    <a class="nav__logo" href="#top"><img src="img/mark.png" alt="" width="52" height="28"><svg class="wm" viewBox="0 -6 160 42" width="122" height="32" aria-hidden="true" focusable="false"><defs><clipPath id="wm-a"><text x="0" y="28">클린</text><text x="68" y="28">솔루션</text></clipPath><clipPath id="wm-k"><text x="0" y="28">클린</text></clipPath><clipPath id="wm-s"><text x="68" y="28">솔루션</text></clipPath><linearGradient id="wm-g" gradientUnits="userSpaceOnUse" x1="-44" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#43815f"/><stop offset="1" stop-color="#4690c4"/></linearGradient><path id="wm-w" d="M-400 -6H0q9 6 0 12t0 12t0 12t0 12t0 12H-400z"/></defs><text class="wk" x="0" y="28">클린</text><text x="68" y="28" fill="#43815f">솔루션</text><g clip-path="url(#wm-a)"><use class="wc" href="#wm-w" fill="url(#wm-g)"/></g><g class="wl"><g clip-path="url(#wm-k)"><use href="#wm-w" fill="#5c5048"/></g><g clip-path="url(#wm-s)"><use href="#wm-w" fill="#43815f"/></g></g><g class="sp" fill="#fbbf24"><g transform="translate(51 5)"><g class="s1"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(20 3)"><g class="s2"><path d="M0-5Q.9-.9 5 0Q.9.9 0 5Q-.9.9-5 0Q-.9-.9 0-5z"/></g></g><g transform="translate(15 27)"><g class="s3"><path d="M0-7Q1.3-1.3 7 0Q1.3 1.3 0 7Q-1.3 1.3-7 0Q-1.3-1.3 0-7z"/></g></g></g></svg><span class="sr-only">클린솔루션</span></a>
     <nav class="nav__links" aria-label="주요 메뉴">
       <div class="nav__item"><a class="nav__link" href="#services">품목·가격</a></div>
       <div class="nav__item"><a class="nav__link" href="#process">케어 공정</a></div>
@@ -104,22 +128,23 @@
       <div class="grid grid--top" data-peek>
         <div class="span-5">
           <div class="section-head">
-            <h2 id="services-h">맡기실 수 있는 네 가지 품목</h2>
-            <p>표의 금액은 출장비가 포함된 금액이며, 오염 정도에 따른 추가금은 없습니다.</p>
+            <h2 id="services-h">맡기실 수 있는 품목과 가격</h2>
+            <p>출장비 포함, 오염 정도에 따른 추가금은 없습니다. <a class="link" href="../pricing.html">2026년 가격표 전체 보기</a></p>
           </div>
           <ul class="rows">
-            <li data-peek-to="mattress" tabindex="0"><span class="rows__name">매트리스</span><p>싱글부터 라지킹까지. 후면 케어는 추가로 고를 수 있습니다.</p><span class="rows__value">80,000원부터</span></li>
-            <li data-peek-to="fabric" tabindex="0"><span class="rows__name">패브릭 소파</span><p>1인(약 0.8m)부터 8인까지, 가로 길이로 인원수를 정합니다.</p><span class="rows__value">60,000원부터</span></li>
-            <li data-peek-to="leather" tabindex="0"><span class="rows__name">가죽 소파</span><p>클리닝 후 보호크림까지 한 번에 진행합니다.</p><span class="rows__value">70,000원부터</span></li>
-            <li data-peek-to="carpet" tabindex="0"><span class="rows__name">카페트·의자</span><p>카페트는 가장 긴 변 기준, 1인 의자도 맡기실 수 있습니다.</p><span class="rows__value">25,000원부터</span></li>
+            <li data-peek-to="mattress" tabindex="0"><span class="rows__name">매트리스</span><p>싱글부터 라지킹까지.<br>후면 케어는 선택 옵션입니다.</p><span class="rows__value">80,000원부터</span></li>
+            <li data-peek-to="fabric" tabindex="0"><span class="rows__name">패브릭 소파</span><p>1인(약 0.8m)부터 8인까지.<br>가로 길이로 인원수를 정합니다.</p><span class="rows__value">60,000원부터</span></li>
+            <li data-peek-to="leather" tabindex="0"><span class="rows__name">가죽 소파</span><p>클리닝 후 보호크림까지<br>한 번에 진행합니다.</p><span class="rows__value">70,000원부터</span></li>
+            <li data-peek-to="carpet" tabindex="0"><span class="rows__name">카페트</span><p>가장 긴 변 기준으로 정합니다.<br>1m 이내 70,000원, 5m 이내 150,000원.</p><span class="rows__value">70,000원부터</span></li>
+            <li data-peek-to="chair" tabindex="0"><span class="rows__name">1인 의자</span><span class="rows__value">25,000원</span></li>
           </ul>
-          <p class="t-small"><a class="link" href="../pricing.html">2026년 가격표 전체 보기</a></p>
         </div>
         <div class="frame frame--photo frame--portrait span-6 start-7">
           <img class="frame__img" data-peek-for="mattress" src="img/svc-mattress.webp" srcset="img/svc-mattress-s.webp 600w, img/svc-mattress.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="청소를 마친 흰색 퀸 매트리스 전체" width="900" height="1125">
           <img class="frame__img" data-peek-for="fabric" src="img/svc-sofa.webp" srcset="img/svc-sofa-s.webp 600w, img/svc-sofa.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="청소를 마친 회색 3인 패브릭 소파" width="900" height="1125" hidden>
           <img class="frame__img" data-peek-for="leather" src="img/leather_side.webp" srcset="img/leather_side-s.webp 400w, img/leather_side.webp 494w" sizes="(max-width: 1023px) 100vw, 50vw" alt="아이보리 가죽 소파 좌석, 닦은 쪽과 닦기 전 쪽의 색 차이" width="494" height="658" hidden>
           <img class="frame__img" data-peek-for="carpet" src="img/carpet_b1_after.webp" srcset="img/carpet_b1_after-s.webp 400w, img/carpet_b1_after.webp 607w" sizes="(max-width: 1023px) 100vw, 50vw" alt="청소를 마친 파란 체크무늬 러그" width="607" height="344" hidden>
+          <img class="frame__img" data-peek-for="chair" src="img/chair.webp" alt="청소를 마친 색색의 패브릭 식탁 의자들" width="507" height="633" hidden>
         </div>
       </div>
     </div>
@@ -143,27 +168,27 @@
       <div class="mo-ph__head"><h2 id="process-h">케어는 이 순서로 진행합니다</h2><p>오염진단을 포함해 6단계, 보통 2시간 정도 걸립니다. 오염이 심하면 더 걸릴 수 있습니다.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/ch-uvc.webp" alt="매트리스 위를 파란 UV-C 램프로 비추는 모습" width="1600" height="1066"></figure>
+          <figure class="mo-ph__pic"><img src="img/ch-uvc.webp" alt="매트리스 위를 파란 UV-C 램프로 비추는 모습" width="1200" height="1200"></figure>
           <h3>1. UV-C 살균과 오염진단</h3>
           <p>모든 작업에 UV-C 살균이 기본으로 들어갑니다. 살균하면서 얼룩과 오염 상태를 먼저 확인합니다.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/ch-dry.webp" alt="건식 흡입 후 필터에 걸러진 회색 먼지" width="1600" height="1066"></figure>
+          <figure class="mo-ph__pic"><img src="img/ch-dry.webp" alt="왼쪽은 집진필터에 걸러진 먼지, 오른쪽은 현미경으로 확대한 섬유 속 먼지" width="1200" height="1200"></figure>
           <h3>2. 건식 흡입</h3>
-          <p>분당 40,000번 진동 흡입으로 섬유 속 먼지를 먼저 회수합니다. 걸러진 먼지는 그 자리에서 보여드립니다.</p>
+          <p>분당 40,000번 진동 흡입으로 섬유 속 먼지를 먼저 회수합니다. 필터에 걸러진 먼지와 현미경 확대 화면을 그 자리에서 보여드립니다.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/ch-water.webp" alt="첫 회차 습식 세척 뒤 누렇게 탁한 오염수" width="1600" height="1066"></figure>
+          <figure class="mo-ph__pic"><img src="img/ch-water.webp" alt="첫 회차 습식 세척 뒤 누렇게 탁한 오염수, 옆에서 본 모습" width="1200" height="1200"></figure>
           <h3>3. 습식 세척</h3>
           <p>세정과 흡입을 맑은 물이 나올 때까지 반복합니다. 첫 회차 오염수는 대개 이런 색입니다.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/ch-steam.webp" alt="패브릭 소파에 고온 스팀을 쏘며 흡입하는 모습" width="1200" height="789"></figure>
+          <figure class="mo-ph__pic"><img src="img/ch-steam.webp" alt="패브릭 소파에 고온 스팀을 쏘며 흡입하는 모습" width="900" height="900"></figure>
           <h3>4. 고온 스팀</h3>
           <p>스팀으로 섬유 속까지 데우며 한 번 더 흡입합니다. 추가금 없이 기본으로 들어가고, 가죽 소파는 스팀 대신 전용 관리로 진행합니다.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/ch-phyto.webp" alt="연무기로 피톤치드를 뿌리는 모습" width="1200" height="789"></figure>
+          <figure class="mo-ph__pic"><img src="img/ch-phyto.webp" alt="연무기로 피톤치드를 뿌리는 모습" width="900" height="900"></figure>
           <h3>5. 피톤치드 연무</h3>
           <p>마지막으로 피톤치드를 연무해 마무리합니다. 건조는 보통 반나절에서 하루 걸립니다.</p>
         </li>
@@ -178,7 +203,7 @@
         <p><a class="link" href="tel:01080486321">다른 질문은 전화로 물어보세요</a></p>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>부산 매트리스 청소 가격은 얼마인가요?</h3><p>싱글·슈퍼싱글 건식 40,000원, 건식+습식+스팀 80,000원이고, 퀸·더블 45,000원/90,000원, 킹 50,000원/100,000원, 라지킹 60,000원/120,000원입니다. 후면 케어는 추가로 선택할 수 있고, 고온 스팀 추가금은 0원입니다.</p></div>
+        <div class="faq__item"><h3>부산 매트리스 청소 가격은 얼마인가요?</h3><p>싱글·슈퍼싱글 건식 40,000원, 건식+습식+스팀 80,000원이고, 퀸·더블 45,000원/90,000원, 킹 50,000원/100,000원, 라지킹 60,000원/120,000원입니다. 후면 케어는 추가로 선택할 수 있고, 스팀 추가금은 없습니다(모든 케어에 스팀청소가 포함됩니다).</p></div>
         <div class="faq__item"><h3>부산 소파 청소 가격은 얼마인가요?</h3><p>패브릭 소파는 건식+습식+스팀 기준 1인(약 0.8m) 60,000원부터 8인 200,000원까지, 가죽 소파는 클리닝+보호크림 기준 1인 70,000원부터 8인 210,000원까지입니다. 소파 가로 길이로 인원수를 정합니다.</p></div>
         <div class="faq__item"><h3>청소는 어떤 순서로 진행하나요?</h3><p>UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무, 6단계입니다. 습식은 맑은 물이 나올 때까지 반복하고, 가죽 소파는 스팀 대신 전용 관리로 진행합니다.</p></div>
         <div class="faq__item"><h3>청소 후 얼마나 지나야 마르나요?</h3><p>소재·실내 습도·계절에 따라 다르지만 일반적으로 반나절~하루입니다. 환기와 선풍기·제습기를 함께 쓰면 빨라집니다.</p></div>
@@ -198,14 +223,14 @@
           <figure class="quote"><blockquote>맑은 물이 나올 때까지 계속 반복해서 빼주시더라고요. 피톤치드 분무까지 싹 마무리해 주셔서 진작 할 걸 싶을 정도로 만족스러워요!</blockquote><figcaption class="person"><span><span class="person__name">구구콘브65</span><span class="person__role">네이버 플레이스 · 2026-12-10</span></span></figcaption></figure>
           <figure class="quote"><blockquote>세척한 물이 하얀물로 될 때까지 해주시고 스팀케어·아로마테라피까지 너무 깔끔.</blockquote><figcaption class="person"><span><span class="person__name">박**</span><span class="person__role">숨고 · 2026-08-08</span></span></figcaption></figure>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8; --pl-head: 230px"><img loading="lazy" src="img/water-clear.webp" srcset="img/water-clear-s.webp 600w, img/water-clear.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="마지막 회차에 맑아진 세척 물" width="900" height="1125"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8; --pl-head: 230px"><img loading="lazy" src="img/water-clear.webp" srcset="img/water-clear-s.webp 600w, img/water-clear.webp 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="세척 중 오염수 통을 옆에서 본 모습" width="900" height="1125"></figure>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--visit g2" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">

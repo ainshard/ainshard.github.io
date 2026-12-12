@@ -85,6 +85,9 @@
  // hero parallax
  var hr=$('.hero.photo');
  if(hr&&!reduce){var tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;if(scrollY<hr.offsetHeight+200)hr.style.setProperty('--py',(scrollY*.25).toFixed(1)+'px')})},{passive:true})}
+ // 네이버 블로그 링크: 폰은 모바일 주소, PC는 PC 주소로 열기
+ var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+ $$('a[href*="blog.naver.com"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',mob?h.replace('://blog.naver.com','://m.blog.naver.com'):h.replace('://m.blog.naver.com','://blog.naver.com'))});
  // list pagers + kind filter
  function pagerize(list,nav,per,anchor){if(!list||!nav)return null;var all=$$('.post',list),cur=all,p=0;
   function btn(t,k,lab,on,dis){var b=document.createElement('button');b.type='button';b.textContent=t;if(lab)b.setAttribute('aria-label',lab);if(on){b.className='on';b.setAttribute('aria-current','page')}if(dis)b.disabled=true;else if(k!=null)b.addEventListener('click',function(){p=k;draw(true)});nav.appendChild(b)}

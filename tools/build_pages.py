@@ -43,9 +43,16 @@ def reviews_all():
     return al
 RVURL={'naver':'https://m.place.naver.com/place/2029701200/review/visitor'}
 RVURL.update({c['id']:c['url'] for c in REV['channels'] if c['id']!='naver'})
+# 네이버 개별 후기 고유 주소(플레이스 리뷰 ID, 2026-12-12 확인). 없는 후기는 리뷰 목록으로.
+NVREV={'구구콘브65':'6b1a5119ea703b15293221fe','지어어':'6b0ce61e5c96e1686f894ad9','jye':'6b0f4d760cefc54122f8ccf4'}
+def rvurl(i,who):
+    if i=='naver':
+        for k,v in NVREV.items():
+            if who.startswith(k): return 'https://m.place.naver.com/my/review/'+v
+    return RVURL.get(i,'reviews.html')
 def rcard(x,extra='',attr=''):
     i,ch,t,who,d=x
-    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{RVURL.get(i,"reviews.html")}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
+    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
 def news_card_txt(i):
     p=NEWS[i]; return _h.escape(p['title']),_h.escape(p['date']+' · '+p['kind']),_h.escape(p['url'])
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+'</script>'
@@ -157,9 +164,9 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 </div></section>
 
 <section><div class="wrap">
-<p class="eyebrow rv">REVIEWS</p><h2 class="rv">실제 고객 후기</h2><p class="sub rv">네이버·당근·숨고에 남겨주신 후기입니다. 핵심 문장은 형광펜으로 표시했어요.</p></div>
+<p class="eyebrow rv">REVIEWS</p><h2 class="rv">실제 고객 후기</h2><p class="sub rv">네이버·당근·숨고에 남겨주신 후기입니다. 후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p></div>
 {MQ}
-<div class="wrap"><p class="rvnote">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p><p class="rv" style="margin-top:20px"><a class="btn ghost" href="reviews.html">후기 모두 보기 →</a></p></div></section>
+<div class="wrap"><p class="rv" style="margin-top:28px"><a class="btn ghost" href="reviews.html">후기 모두 보기 →</a></p></div></section>
 {band()}'''
 open('index.html','w').write(page('index.html','부산 매트리스 청소·부산 소파 청소 전문 | 클린솔루션','부산 매트리스 청소·부산 소파 청소 전문 클린솔루션. UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드까지 풀코스를 추가금 없는 정찰제로, 맑은 물이 나올 때까지 반복 세척합니다. 부산·김해 방문.',idx,extra=ld(_faq_ld(IDX_QS))))
 
@@ -255,9 +262,9 @@ def _rev_ld():
     return out
 RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","bestRating":"5","reviewCount":str(REVTOTAL)},"review":_rev_ld()}
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
-<section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">핵심 문장은 형광펜으로 표시했어요.</p></div>{MQ}</section>
+<section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p></div>{MQ}</section>
 <section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
-<div class="grid g3" id="rlist">{''.join(rcard(x," rv in") for x in reviews_all())}</div><p class="rvnote">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p>
+<div class="grid g3" id="rlist">{''.join(rcard(x," rv in") for x in reviews_all())}</div>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''
 open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv,extra=ld(RVLD)))

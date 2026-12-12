@@ -1,22 +1,14 @@
 User-agent: *
-Allow: /
-Allow: /data/cases.json
 Disallow: /tools/
 Disallow: /data/
+Allow: /data/cases.json
 
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: CCBot
+Disallow: /tools/
 Allow: /
 
 Sitemap: https://clean-solution.co.kr/sitemap.xml

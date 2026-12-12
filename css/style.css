@@ -289,6 +289,6 @@ a.rcard{text-decoration:none;color:inherit;cursor:pointer}a.rcard:hover{border-c
 /* 3차 2026-12-12: 소파 아이콘 반짝(글자 반짝과 같은 7초 주기)·네이버 후기 전체 */
 .bmark .sf{animation:sfg 7s linear infinite}
 @keyframes sfg{0%,26%{filter:none;stroke:#5bb8de}31%{filter:drop-shadow(0 0 5px #a5e3ff);stroke:#bfeaff}40%,100%{filter:none;stroke:#5bb8de}}
-#vlist .rcard p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+#rlist .rcard p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.bmark .sf{animation:none}}
-#vlist .rcard{text-align:left;align-items:stretch}#vlist .rcard .top{justify-content:space-between}
+#rlist .rcard{text-align:left;align-items:stretch}#rlist .rcard .top{justify-content:space-between}

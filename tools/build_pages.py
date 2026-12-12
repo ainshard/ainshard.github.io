@@ -261,18 +261,10 @@ def _rev_ld():
             if m: out.append({"@type":"Review","reviewBody":m.group(1),"author":{"@type":"Person","name":m.group(2)},"datePublished":m.group(3),"reviewRating":{"@type":"Rating","ratingValue":m.group(4),"bestRating":"5"},"itemReviewed":{"@type":"LocalBusiness","name":LB["name"]}})
     return out
 RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"]}
-# 네이버 플레이스 방문자 후기 전체(data/naver_reviews.json, 수집 스크립트 ../naver_reviews_fetch.cjs)
-NVR=json.load(open('data/naver_reviews.json',encoding='utf-8'))
-def _nvcard(r):
-    b=_h.escape(r['body']).replace('\n','<br>')
-    return f'<a class="rcard post nv" href="{_h.escape(r["url"])}" target="_blank" rel="noopener" aria-label="네이버 실제 후기 보기: {_h.escape(r["nick"])}"><div class="top"><span class="ch">네이버</span><span class="stars">★★★★★</span></div><p>{b}</p><div class="who">{_h.escape(r["nick"])} · {r["date"]}</div></a>'
-NVALL=(f'''<div id="nvall" style="margin-top:96px"><p class="eyebrow rv">NAVER PLACE</p><h2 class="rv">네이버 플레이스 방문자 후기 전체 <small style="font-size:16px;color:var(--muted)">{len(NVR['reviews'])}건 · 평점 5.0</small></h2><p class="sub rv">카드를 클릭하시면 네이버에 남겨주신 원문이 열립니다. ({NVR['updated']} 기준)</p>
-<div class="grid g3" id="vlist">'''+''.join(_nvcard(r) for r in NVR['reviews'])+'''</div><nav class="pager" id="vpager" aria-label="네이버 후기 페이지"></nav></div>''')
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
 <section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p></div>{MQ}</section>
 <section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
-<div class="grid g3" id="rlist">{''.join(rcard(x," rv in") for x in reviews_all())}</div>
-{NVALL}
+<div class="grid g3" id="rlist">{''.join(rcard(x," rv in post",f' data-k="{x[0]}"') for x in reviews_all())}</div><nav class="pager" id="rpager" aria-label="후기 페이지"></nav>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''
 open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv,extra=ld(RVLD)))

@@ -304,3 +304,7 @@ a.rcard{text-decoration:none;color:inherit;cursor:pointer}a.rcard:hover{border-c
 .brand .bmark{height:36px}.brand .wm{height:36px}
 .nav a{font-size:16.5px}
 @media(max-width:600px){.brand .bmark,.brand .wm{height:30px}}
+/* 2026-12-12 형원님: 넓은 화면(아이패드 가로·PC) 우하단 예약 플로팅 버튼 · 서비스 히어로 강조 */
+.fsns .f.bk{background:var(--em);color:#042f22;font-weight:800;font-size:15px;text-decoration:none;letter-spacing:-.02em}.fsns .f.bk:hover{background:#34d399}
+@media(max-width:960px){.fsns .f.bk{display:none}}
+.hlem{color:var(--em);font-weight:800}

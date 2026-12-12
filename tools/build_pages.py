@@ -23,9 +23,10 @@ except Exception:
     REVTOTAL=178
 NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.load(open('data/reviews.json'))
 KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','100% 만족','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
-def _hl(t):
+NVHL=next((c.get('hl',{}) for c in REV['channels'] if c['id']=='naver'),{})
+def _hl(t,pick=None):
     m=[]
-    for k in KEY:
+    for k in (pick or KEY):
         i=t.find(k)
         if i>=0: m.append((i,i+len(k)))
     m.sort(); out=[];e=0
@@ -52,7 +53,7 @@ def rvurl(i,who,d=''):
     return RVURL.get(i,'reviews.html')
 def rcard(x,extra='',attr=''):
     i,ch,t,who,d=x
-    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who,d)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
+    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who,d)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t,NVHL.get(f'{who}|{d}') if i=='naver' else None)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
 def news_card_txt(i):
     p=NEWS[i]; return _h.escape(p['title']),_h.escape(p['date']+' · '+p['kind']),_h.escape(p['url'])
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+'</script>'

@@ -94,7 +94,7 @@
  var hr=$('.hero.photo');
  if(hr&&!reduce){var tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;if(scrollY<hr.offsetHeight+200)hr.style.setProperty('--py',(scrollY*.25).toFixed(1)+'px')})},{passive:true})}
  // 로고 글자 간격: '클린' 실제 폭을 재서 '솔루션' 위치를 맞춤(기기 글꼴이 달라도 간격 일정)
- $$('.brand .wm').forEach(function(w){try{var t=w.querySelector('text.wk'),x=t.getBBox().width+13,ss=w.querySelectorAll('text[x="68"]');ss.forEach(function(e){e.setAttribute('x',x)});var e=ss[ss.length-1].getBBox();w.setAttribute('viewBox','0 5 '+Math.ceil(x+e.width+4)+' 27');w.style.width='auto'}catch(e){}});
+ $$('.brand .wm').forEach(function(w){try{var t=w.querySelector('text.wk'),x=t.getBBox().width+5,ss=w.querySelectorAll('text[x="68"]');ss.forEach(function(e){e.setAttribute('x',x)});var e=ss[ss.length-1].getBBox();w.setAttribute('viewBox','0 5 '+Math.ceil(x+e.width+4)+' 27');w.style.width='auto'}catch(e){}});
  // 네이버 블로그 링크: 폰은 모바일 주소, PC는 PC 주소로 열기
  var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
  $$('a[href*="blog.naver.com"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',mob?h.replace('://blog.naver.com','://m.blog.naver.com'):h.replace('://m.blog.naver.com','://blog.naver.com'))});

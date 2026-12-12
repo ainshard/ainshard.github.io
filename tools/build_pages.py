@@ -297,10 +297,14 @@ CLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape
 CASES=(f'''<div id="cases" style="margin-top:96px"><p class="eyebrow">ALL CASES</p><h2 style="font-size:30px">블로그 작업사례 <span id="ckind">전체</span> <small id="ccount" style="font-size:16px;color:var(--muted)">{len(ALLP)}편</small></h2><p class="sub">매트리스·소파·카페트 실제 작업 후기를 모두 모았어요. 제목을 누르면 블로그 글로 이동합니다.</p><div class="plist" id="clist" style="margin-top:24px">{CLIST}</div><nav class="pager" id="cpager" aria-label="작업사례 페이지"></nav></div>''' if NEWS_MODE=='both' else '')
 # ---------- cases (대표 작업 사례 — data/cases.json, 블로그 원문 사실만 요약)
 CS=json.load(open('data/cases.json',encoding='utf-8'))
+def _chips(a):
+    # 형원님 2026-12-12: '부산 ' 접두 생략, 괄호 지명은 별도 칩
+    a=re.sub(r'^부산 ','',a); m=re.match(r'^(.*?)\s*\((.*)\)$',a)
+    return [m.group(1),m.group(2)] if m else [a]
 def _case(c):
     e=_h.escape
     steps=''.join(f'<li>{e(x)}</li>' for x in c['work'])
-    return f"""<article class="card case rv" id="{e(c['id'])}"><p class="eyebrow">{e(c['kind'])} · {e(c['area'])}</p><h2 style="font-size:24px;margin:0 0 14px">{e(c['title'])}</h2>
+    return f"""<article class="card case rv" id="{e(c['id'])}"><p class="chips"><span class="chip k">{e(c['kind'])}</span>{''.join(f'<span class="chip">{e(x)}</span>' for x in _chips(c['area']))}</p><h2 style="font-size:24px;margin:0 0 14px">{e(c['title'])}</h2>
 <h3 style="font-size:16px;margin:18px 0 6px">현장 상황</h3><p>{e(c['situation'])}</p>
 <h3 style="font-size:16px;margin:18px 0 6px">작업 내용</h3><ul class="gl">{steps}</ul>
 <h3 style="font-size:16px;margin:18px 0 6px">결과</h3><p>{e(c['result'])}</p>

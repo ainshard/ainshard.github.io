@@ -46,7 +46,7 @@ def rcard(x,extra='',attr=''):
     return f'<article class="rcard{extra}" data-ch="{i}"{attr}><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t)}”</p><div class="who">{_h.escape(who)} · {d}</div></article>'
 def news_card_txt(i):
     p=NEWS[i]; return _h.escape(p['title']),_h.escape(p['date']+' · '+p['kind']),_h.escape(p['url'])
-def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+'</script>'
+def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
 def _fb(m):
     t=m.group(0)
     return t if 'onerror' in t else t[:-1]+' onerror="this.onerror=null;this.src=\'img/logo.png\';this.style.objectFit=\'contain\'">'
@@ -59,6 +59,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <meta charset="utf-8">
 {VER}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">

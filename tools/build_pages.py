@@ -41,19 +41,31 @@ def reviews_all():
         for x in c.get('excerpts',[]):
             m=re.match(r'^“?(.*?)”?\s—\s(.+?)\s·\s(\d{4}-\d\d-\d\d)\s·\s★([\d.]+)',x)
             al.append((c['id'],c['name'].split('·')[0],m.group(1) if m else x,m.group(2) if m else '',m.group(3) if m else ''))
+    for c in REV['channels']:
+        for x in c.get('items',[]):          # 블로그 후기(제3자 블로거 원문 발췌) — 별점 없음
+            al.append((c['id'],c['name'].split('·')[0],x['text'],x['who'],x['date'],x['key']))
     return al
 RVURL={'naver':'https://m.place.naver.com/place/2029701200/review/visitor'}
 RVURL.update({c['id']:c['url'] for c in REV['channels'] if c['id']!='naver'})
 # 네이버 개별 후기 고유 주소(플레이스 리뷰 ID, 2026-12-12 확인). 없는 후기는 리뷰 목록으로.
 NVREV=next((c.get('links',{}) for c in REV['channels'] if c['id']=='naver'),{})
-def rvurl(i,who,d=''):
+BLREV=next((c.get('links',{}) for c in REV['channels'] if c['id']=='blog'),{})
+BLHL=next((c.get('hl',{}) for c in REV['channels'] if c['id']=='blog'),{})
+def rvurl(i,who,d='',key=''):
+    if i=='blog':
+        return BLREV.get(key or f'{who}|{d}') or RVURL.get('blog','reviews.html')
     if i=='naver':
         v=NVREV.get(f'{who}|{d}')
         if v: return 'https://m.place.naver.com/my/review/'+v
     return RVURL.get(i,'reviews.html')
+def _wd(d):
+    try:
+        import datetime as _dt; return d+' ('+'월화수목금토일'[_dt.date.fromisoformat(d).weekday()]+')'
+    except Exception: return d
 def rcard(x,extra='',attr=''):
-    i,ch,t,who,d=x
-    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who,d)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span><span class="stars">★★★★★</span></div><p>“{_hl(t,NVHL.get(f'{who}|{d}') if i=='naver' else None)}”</p><div class="who">{_h.escape(who)} · {d}</div></a>'
+    i,ch,t,who,d=x[:5]; key=x[5] if len(x)>5 else ''
+    stars='' if i=='blog' else '<span class="stars">★★★★★</span>'
+    return f'<a class="rcard{extra}" data-ch="{i}"{attr} href="{rvurl(i,who,d,key)}" target="_blank" rel="noopener" aria-label="{_h.escape(ch)} 실제 후기 보기: {_h.escape(who)}"><div class="top"><span class="ch">{_h.escape(ch)}</span>{stars}</div><p>“{_hl(t,NVHL.get(f'{who}|{d}') if i=='naver' else BLHL.get(key) if i=='blog' else None)}”</p><div class="who">{_h.escape(who)} · {_wd(d)}</div></a>'
 def news_card_txt(i):
     p=NEWS[i]; return _h.escape(p['title']),_h.escape(p['date']+' · '+p['kind']),_h.escape(p['url'])
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+'</script>'
@@ -192,10 +204,10 @@ sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" a
 <div class="grid g2"><article class="card pc rv"><img class="cimg" src="img/uvc.jpg" alt="UVC 살균 관리" loading="lazy"><h3>UVC 살균 관리</h3><p>빛이 닿는 표면의 위생 관리를 보조합니다. 모든 작업에 기본으로 포함됩니다.</p></article>
 <article class="card pc rv" style="--d:.08s"><img class="cimg" src="img/phyto.jpg" alt="피톤치드 연무" loading="lazy"><h3>피톤치드 연무</h3><p>청소 후 마무리로 피톤치드를 연무합니다. 기본으로 포함됩니다.</p></article></div>
 </div></section>
-<section><div class="wrap"><p class="eyebrow rv">BEFORE · AFTER</p><h2 class="rv">청소 전후 실제 사례</h2><p class="sub rv">같은 자리에서 찍은 실제 작업 전후 사진입니다.</p>
-<h3 class="rv bh">매트리스</h3><div class="ba rv"><figure><img src="img/mat1_before.jpg" alt="매트리스 청소 전" loading="lazy"><figcaption>청소 전</figcaption></figure><figure><img src="img/mat1_after.jpg" alt="매트리스 청소 후" loading="lazy"><figcaption>청소 후</figcaption></figure></div><div class="ba rv"><figure><img src="img/mat2_before.jpg" alt="매트리스 청소 전" loading="lazy"><figcaption>청소 전</figcaption></figure><figure><img src="img/mat2_after.jpg" alt="매트리스 청소 후" loading="lazy"><figcaption>청소 후</figcaption></figure></div>
-<h3 class="rv bh">패브릭 소파</h3><div class="ba rv"><figure><img src="img/sofa_fab1_before.jpg" alt="패브릭 소파 청소 전" loading="lazy"><figcaption>청소 전</figcaption></figure><figure><img src="img/sofa_fab1_after.jpg" alt="패브릭 소파 청소 후" loading="lazy"><figcaption>청소 후</figcaption></figure></div><div class="ba rv"><figure><img src="img/sofa_wine1_before.jpg" alt="패브릭 소파 와인 얼룩 청소 전" loading="lazy"><figcaption>청소 전</figcaption></figure><figure><img src="img/sofa_wine1_after.jpg" alt="패브릭 소파 와인 얼룩 청소 후" loading="lazy"><figcaption>청소 후</figcaption></figure></div>
-<h3 class="rv bh">카페트</h3><div class="ba rv"><figure><img src="img/carpet_b1_before.jpg" alt="카페트 청소 전" loading="lazy"><figcaption>청소 전</figcaption></figure><figure><img src="img/carpet_b1_after.jpg" alt="카페트 청소 후" loading="lazy"><figcaption>청소 후</figcaption></figure></div>
+<section><div class="wrap"><p class="eyebrow rv">BEFORE · AFTER</p><h2 class="rv">청소 전후 실제 사례</h2><p class="sub rv">같은 자리에서 찍은 실제 작업 전후 사진입니다. 가운데 손잡이를 밀어 직접 비교해 보세요.</p>
+<h3 class="rv bh">매트리스</h3><div class="cmpg rv"><div class="cmp auto" role="group" aria-label="매트리스 청소 전후 사진 비교"><div class="pane b"><img src="img/mat1_before.jpg" alt="매트리스 청소 전" loading="lazy"></div><div class="pane a"><img src="img/mat1_after.jpg" alt="매트리스 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="매트리스 비교 슬라이더"></div><div class="cmp auto" role="group" aria-label="매트리스 청소 전후 사진 비교"><div class="pane b"><img src="img/mat2_before.jpg" alt="매트리스 청소 전" loading="lazy"></div><div class="pane a"><img src="img/mat2_after.jpg" alt="매트리스 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="매트리스 비교 슬라이더"></div></div>
+<h3 class="rv bh">패브릭 소파</h3><div class="cmpg rv"><div class="cmp auto" role="group" aria-label="패브릭 소파 청소 전후 사진 비교"><div class="pane b"><img src="img/sofa_fab1_before.jpg" alt="패브릭 소파 청소 전" loading="lazy"></div><div class="pane a"><img src="img/sofa_fab1_after.jpg" alt="패브릭 소파 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="패브릭 소파 비교 슬라이더"></div><div class="cmp auto" role="group" aria-label="패브릭 소파 와인 얼룩 청소 전후 사진 비교"><div class="pane b"><img src="img/sofa_wine1_before.jpg" alt="패브릭 소파 와인 얼룩 청소 전" loading="lazy"></div><div class="pane a"><img src="img/sofa_wine1_after.jpg" alt="패브릭 소파 와인 얼룩 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="패브릭 소파 와인 얼룩 비교 슬라이더"></div></div>
+<h3 class="rv bh">카페트</h3><div class="cmpg rv"><div class="cmp auto" role="group" aria-label="카페트 청소 전후 사진 비교"><div class="pane b"><img src="img/carpet_b1_before.jpg" alt="카페트 청소 전" loading="lazy"></div><div class="pane a"><img src="img/carpet_b1_after.jpg" alt="카페트 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="카페트 비교 슬라이더"></div></div>
 <h3 class="rv bh">가죽 소파</h3><div class="ba one rv"><figure><img src="img/leather_ba.jpg" alt="가죽 소파 전후" loading="lazy"><figcaption>가죽 소파 전/후</figcaption></figure></div>
 </div></section>
 <section class="alt"><div class="wrap"><p class="eyebrow rv">CERTIFICATES</p><h2 class="rv">제공된 인증서와 제품 추천 자료</h2><p class="sub rv">사용 장비·제품 관련 인증 자료입니다. 인증 내용은 장비·제품에 대한 것이며 작업 결과를 보증하는 것은 아닙니다.</p>
@@ -264,7 +276,7 @@ def _rev_ld():
 RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"]}
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
 <section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">12 REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">후기 카드를 클릭하시면 실제 후기로 연결됩니다.</p></div>{MQ}</section>
-<section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
+<section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체</button><button data-f="naver">네이버</button><button data-f="blog">블로그</button><button data-f="daangn">당근</button><button data-f="soomgo">숨고</button></div>
 <div class="grid g3" id="rlist">{''.join(rcard(x," rv in post",f' data-k="{x[0]}"') for x in reviews_all())}</div><nav class="pager" id="rpager" aria-label="후기 페이지"></nav>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''

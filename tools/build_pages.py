@@ -220,7 +220,9 @@ sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" a
 open('services.html','w').write(page('services.html','케어 공정 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드 연무 6단계 케어 공정. 스팀 추가금 없는 정찰제.',sv,extra=ld(FAQLD)))
 
 # ---------- pricing (tables from old index)
-IMG={n:f'<img class="pimg" src="img/{f}.jpg" alt="{n} 실제 작업 사진" loading="lazy">' for n,f in [('매트리스','mat2_after'),('패브릭 소파','sofa_wine1_after'),('가죽 소파','leather_side'),('카페트 · 의자','carpet_b1_after')]}
+def _pcmp(n,f):
+    return f'<div class="cmp auto pcmp" role="group" aria-label="{n} 청소 전후 사진 비교"><div class="pane b"><img src="img/{f}_before.jpg" alt="{n} 청소 전" loading="lazy"></div><div class="pane a"><img src="img/{f}_after.jpg" alt="{n} 청소 후" loading="lazy"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="{n} 비교 슬라이더"></div>'
+IMG={'매트리스':_pcmp('매트리스','mat2'),'패브릭 소파':_pcmp('패브릭 소파','sofa_wine1'),'가죽 소파':'<img class="pimg" src="img/leather_ba.jpg" alt="가죽 소파 청소 전후(한 면 왼쪽 전·오른쪽 후)" loading="lazy">','카페트 · 의자':_pcmp('카페트','carpet_b1')}
 GUIDE_UNUSED=None
 src=open('tools/old_index_src.html').read()
 pts=re.findall(r'<div class="pt"><h3>(.*?)</h3><p class="cols">(.*?)</p>\s*<table><tbody>(.*?)</tbody></table>',src,re.S)

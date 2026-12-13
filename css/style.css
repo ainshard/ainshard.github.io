@@ -172,6 +172,17 @@ mark{background:linear-gradient(transparent 52%,rgba(250,204,21,.7) 52%);color:i
 footer{background:var(--dk);color:var(--mutedd);padding:64px 0 100px;font-size:14.5px;border-top:1px solid var(--lined)}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 footer b{color:#fff;display:block;margin-bottom:10px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}footer p{margin:0 0 6px}
+footer .biz{grid-column:1/-1;border-top:1px solid var(--lined);margin-top:8px;padding-top:22px;font-size:13px;line-height:1.75;color:#8fa39b}
+footer .biz p{margin:0 0 4px}footer .biz a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}
+/* 개인정보처리방침 */
+.policy{max-width:760px}
+.policy .pi{margin:0 0 8px}
+.policy h2{font-size:21px;margin:38px 0 12px;letter-spacing:-.02em}
+.policy .pi:first-child h2{margin-top:0}
+.policy p,.policy li{color:var(--muted);line-height:1.85;font-size:15.5px}
+.policy ul{padding-left:20px;margin:0 0 14px}
+.policy li{margin:0 0 6px}
+.policy .note{color:var(--muted);font-size:14px}
 .fb{display:none}
 :focus-visible{outline:2px solid #0e7490;outline-offset:3px}.dk :focus-visible,.hd :focus-visible,.ph :focus-visible,.band :focus-visible,.alt :focus-visible,footer :focus-visible,.fb :focus-visible,.feat :focus-visible,.reel :focus-visible,.cs-card.dark :focus-visible{outline-color:var(--cy)}.cs-card:not(.dark) :focus-visible{outline-color:#0e7490}
 @media(max-width:960px){
@@ -180,14 +191,14 @@ footer b{color:#fff;display:block;margin-bottom:10px}footer a{display:block;text
  .burger{display:block}.nav{position:absolute;top:70px;left:0;right:0;background:rgba(13,23,20,.96);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:26px;flex-direction:column;align-items:stretch;padding:12px;gap:2px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s var(--ease);pointer-events:auto}
  .nav-tog:checked~.nav{opacity:1;visibility:visible;transform:none}.nav a{padding:14px 16px;font-size:17px}.nav a.cta{margin:8px 0 0;text-align:center}
  .pill{position:relative}
- .fb{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;padding:10px;border-radius:22px;background:rgba(13,23,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
- .fb a{text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:14px;background:var(--em);color:#042f22;font-size:16px}.fb a.t{background:rgba(255,255,255,.12);color:#fff}
+ .fb{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;padding:10px;border-radius:22px;background:rgba(13,23,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+ .fb a{text-align:center;text-decoration:none;font-weight:800;padding:14px 6px;border-radius:14px;background:var(--em);color:#042f22;font-size:15px;white-space:nowrap}.fb a.t,.fb a.s{background:rgba(255,255,255,.12);color:#fff}
  .guide3{grid-template-columns:1fr}.nwg{grid-template-columns:1fr!important}
 }
 @media(max-width:600px){
  .g4,.g3,.g2{grid-template-columns:1fr}.hero{padding:104px 0 84px}.ph{padding:104px 0 44px}
  .tl li{grid-template-columns:1fr;gap:14px}.tl li::before{width:52px;height:52px;font-size:18px}.pbox{padding:6px 18px 14px}.post{flex-direction:column;align-items:flex-start;gap:10px}
- .row .btn{width:100%;justify-content:center}.reel{padding:28px}.brand .wm{height:28px}.mq .rcard{width:290px}.cs-stage{height:380px}.cs-card{height:330px}.cs-card[data-p="2"]{transform:translate(24px,48px) scale(.9)}.cs-card[data-p="1"]{transform:translate(12px,24px) scale(.95)}
+ .row .btn{width:100%;justify-content:center}.hero .row,.band .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .row>.btn:first-child,.band .row>.btn:first-child{grid-column:1/-1}.hero .row .btn,.band .row .btn{padding:15px 6px;font-size:15px;white-space:nowrap}.reel{padding:28px}.brand .wm{height:28px}.mq .rcard{width:290px}.cs-stage{height:380px}.cs-card{height:330px}.cs-card[data-p="2"]{transform:translate(24px,48px) scale(.9)}.cs-card[data-p="1"]{transform:translate(12px,24px) scale(.95)}
 }
 /* hero motion: Ken Burns + parallax */
 .hero.photo{position:relative;isolation:isolate;background:var(--dk)}

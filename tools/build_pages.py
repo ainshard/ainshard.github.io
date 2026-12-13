@@ -121,7 +121,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <div><b>채널</b><a href="{BK}" target="_blank" rel="noopener">네이버 예약</a><a href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener">네이버 블로그</a><a href="https://m.place.naver.com/place/2029701200/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener">인스타그램 @119sofa</a><a href="tel:{TELH}">전화 {TELS}</a><a href="sms:{TELH}">문자로 사진견적</a></div>
 <div class="biz"><p>{BIZLINE}</p><p>{BIZADDR}</p><p>© 2026 Clean Solution. All rights reserved.</p></div>
 </div></footer>
-<div class="fb"><a class="t" href="tel:{TELH}">전화</a><a class="s" href="sms:{TELH}">문자 견적</a><a href="{BK}" target="_blank" rel="noopener">예약</a></div>
+<div class="fb"><a class="t" href="tel:{TELH}" aria-label="전화 문의 {TELS}">전화</a><a class="s" href="sms:{TELH}" aria-label="문자로 사진견적 보내기">문자 견적</a><a href="{BK}" target="_blank" rel="noopener" aria-label="네이버 예약">예약</a></div>
 {SNS_FLOAT}
 <script>{INLINE_JS}</script>
 </body>

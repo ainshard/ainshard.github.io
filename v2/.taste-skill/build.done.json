@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "방문 매트리스·소파 청소",
+ "primary": "네이버로 예약하기",
+ "rounds": 3,
+ "start": "2026-12-12T02:33:27.901Z",
+ "by": "gate.mjs --start"
+}

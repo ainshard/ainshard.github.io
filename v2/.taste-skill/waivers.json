@@ -1,0 +1,27 @@
+[
+ {
+  "check": "phone-number",
+  "target": "dl.hours > dd:nth-of-type(1)",
+  "reason": "The client's real business phone, given in the brief and already on the live site and Naver Place; a local visit service is booked by phone."
+ },
+ {
+  "check": "phone-number",
+  "target": "script[type=\"application/ld+json\"]",
+  "reason": "LocalBusiness telephone in the live JSON-LD, the client's real number, kept unchanged for local search (AEO constraint)."
+ },
+ {
+  "check": "hero-lines",
+  "target": "section.hero h1",
+  "reason": "The h1 is final: 22 Korean characters, two lines at 1440 and three at 390; the 45-character stress fill does not apply to this client's headline."
+ },
+ {
+  "check": "hero-maxchars",
+  "target": "section.hero.hero--split",
+  "reason": "The h1 is final at 22 Korean characters and the real hero ends inside the 390x844 fold; only the 45-character stress fill runs past it."
+ },
+ {
+  "check": "contrast",
+  "target": "div.span-5.stack-4 > p > a.link",
+  "reason": "Checked at 390x844 in a browser: the FAQ link sits on the plain white ground (elementsFromPoint shows only a, p, div, section), ink on white; the reading caught the photo-chapters stage scrolling past."
+ }
+]

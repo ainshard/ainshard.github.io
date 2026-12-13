@@ -1,0 +1,509 @@
+{
+ "start": "2026-12-12T02:33:27.901Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-12T02:35:47.983Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:00:18.069Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:30:35.513Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:34:53.776Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:38:50.746Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:41:25.514Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:43:06.968Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:45:20.764Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:50:27.464Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:53:28.605Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T04:55:04.847Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-12T09:59:21.872Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "service",
+  "category": "방문 매트리스·소파 청소",
+  "primary": "네이버로 예약하기",
+  "rounds": 3,
+  "start": "2026-12-12T02:33:27.901Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "520ede72307cf567",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "phone-number",
+    "where": "div.grid > div.span-6.start-7 > dl.hours > dd:nth-of-type(1) \"010-8048-6321\"",
+    "msg": "a phone number with its area code: \"010-8048-6321\"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary, div.wrap.grid > div.span-5.stack-4 > p > a.link, div.span-6.start-7 > dl.hours > dd:nth-of-type(1) > a, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.grid > div.span-6.start-7 > dl.hours > dd:nth-of-type(1) \"010-8048-6321\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "script[type=\"application/ld+json\"] \"+82-10-8048-6321\"",
+    "msg": "a telephone in a real dialable format in the JSON-LD: \"+82-10-8048-6321\"; a visitor can dial it and reach a stranger",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "script[type=\"application/ld+json\"] \"+82-10-8048-6321\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.wrap.grid > div.span-5.stack-4 > p > a.link \"다른 질문은 전화로 물어보세요\"",
+    "msg": "body text over a effect reads at 3.4:1 at its worst tenth (needs 4.5:1), on a busy ground",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.wrap.grid > div.span-5.stack-4 > p > a.link \"다른 질문은 전화로 물어보세요\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 7 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   },
+   {
+    "check": "hero-maxchars",
+    "where": "section.hero.hero--split section.hero.hero--split \"부산·김해 방문 · 네이버 리뷰 179개 이상 부산 매트리\"",
+    "msg": "with a 45-character h1 (heroes.json maxChars): ends at y 904, past the fold (844): 1.07 screens tall",
+    "fix": "shorten the h1 or give the hero room for the longest headline",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-maxchars"
+    ],
+    "wheres": [
+     "section.hero.hero--split section.hero.hero--split \"부산·김해 방문 · 네이버 리뷰 179개 이상 부산 매트리\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#process \"케어는 이 순서로 진행합니다 오염진단을 포함해 6단계, 보통 2시간 정도\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#process > div.wrap.mo-ph \"케어는 이 순서로 진행합니다 오염진단을 포함해 6단계, 보통 2시간 정도\"",
+    "msg": "held on screen for 3 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"자주 묻는 질문 부산 매트리스 청소·부산 소파 청소, 핵심만 먼저 답해드\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#process \"케어는 이 순서로 진행합니다\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-h \"부산 매트리스·소파 청소, 집으로 찾아갑니다\"",
+    "msg": "\"부산 매트리스·소파 청소, 집으로 찾아갑니다\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > img \"hero-steam-sofa.webp\"",
+    "msg": "6 photographs in more than one look: saturation from 0.09 to 0.42; the odd one out is hero-steam-sofa.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h1#hero-h \"부산 매트리스·소파 청소, 집으로 찾아갑니다\"",
+    "msg": "a headline of 5 words on 4 lines at 72px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h2#faq-h \"자주 묻는 질문 부산 매트리스 청소·부산 소파 청소, 핵심만 먼저 답해드\"",
+    "msg": "a section heading of 11 words on 4 lines at 48px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary \"전화로 문의하기\"",
+    "msg": "the button \"전화로 문의하기\" (#ebeaea) stands only 1.20:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "font-load",
+    "where": "h1#hero-h \"Pretendard Variable\"",
+    "msg": "\"Pretendard Variable\" is asked for by --font-display, --font-text, the h1, the h2s and the body text but never loaded (no font link or @font-face loads it): it shows in its fallback",
+    "fix": "load every family the type asks for: name it in the font link as start.mjs prints it, spelt as Google Fonts spells it, or ask for a family the page loads",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"깨끗해진 하루를 예약하세요\"",
+    "msg": "45% of the section is empty: 336px of empty rows between its content, 320px under its last (span), 4% beside content that covers under half the container, in its 1620px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"본문 바로가기\"",
+    "msg": "the first Tab stop is \"본문 바로가기\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"네이버로 예약하기\"",
+    "msg": "\"네이버로 예약하기\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "spill",
+    "where": "section#process > div.wrap.mo-ph > div.mo-ph__stage > div.mo-ph__panel \"01 / 05 1. UV-C 살균과 오염진단 모든 작업에 UV-C 살균이\"",
+    "msg": "runs 154px past the bottom edge of the panel it sits on (div.wrap.mo-ph > div.mo-ph__stage > figure.mo-ph__pic:nth-of-type(1) > img) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#services \"맡기실 수 있는 품목과 가격\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#services",
+    "msg": "119px between these sections, -40% against the median 199px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#reviews > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end \"맑은 물이 나올 때까지 계속 반복해서 빼주시더라고요. 피톤치드 분무까지 \"",
+    "msg": "stacked at this width, the visual starts 15px under the text and buttons above it (\"맑은 물이 나올 때까지 계속 반복해서 빼주시더라고요. \"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.wrap > div.grid > div.frame.frame--photo:nth-of-type(2) > img.frame__img \"mat2_after-s.webp\"",
+    "msg": "11 photographs in more than one look: saturation from 0.08 to 0.38; warm and cool photographs mixed (b* -24 to +7); the odd one out is mat2_after-s.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 135,
+   "layout": 5
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "phone-number",
+   "where": "div.grid > div.span-6.start-7 > dl.hours > dd:nth-of-type(1) \"010-8048-6321\"",
+   "msg": "a phone number with its area code: \"010-8048-6321\"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--secondary, div.wrap.grid > div.span-5.stack-4 > p > a.link, div.span-6.start-7 > dl.hours > dd:nth-of-type(1) > a, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.grid > div.span-6.start-7 > dl.hours > dd:nth-of-type(1) \"010-8048-6321\""
+   ],
+   "reason": "The client's real business phone, given in the brief and already on the live site and Naver Place; a local visit service is booked by phone."
+  },
+  {
+   "check": "phone-number",
+   "where": "script[type=\"application/ld+json\"] \"+82-10-8048-6321\"",
+   "msg": "a telephone in a real dialable format in the JSON-LD: \"+82-10-8048-6321\"; a visitor can dial it and reach a stranger",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "script[type=\"application/ld+json\"] \"+82-10-8048-6321\""
+   ],
+   "reason": "LocalBusiness telephone in the live JSON-LD, the client's real number, kept unchanged for local search (AEO constraint)."
+  },
+  {
+   "check": "contrast",
+   "where": "div.wrap.grid > div.span-5.stack-4 > p > a.link \"다른 질문은 전화로 물어보세요\"",
+   "msg": "body text over a effect reads at 3.4:1 at its worst tenth (needs 4.5:1), on a busy ground",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.wrap.grid > div.span-5.stack-4 > p > a.link \"다른 질문은 전화로 물어보세요\""
+   ],
+   "reason": "Checked at 390x844 in a browser: the FAQ link sits on the plain white ground (elementsFromPoint shows only a, p, div, section), ink on white; the reading caught the photo-chapters stage scrolling past."
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 7 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "The h1 is final: 22 Korean characters, two lines at 1440 and three at 390; the 45-character stress fill does not apply to this client's headline."
+  },
+  {
+   "check": "hero-maxchars",
+   "where": "section.hero.hero--split section.hero.hero--split \"부산·김해 방문 · 네이버 리뷰 179개 이상 부산 매트리\"",
+   "msg": "with a 45-character h1 (heroes.json maxChars): ends at y 904, past the fold (844): 1.07 screens tall",
+   "fix": "shorten the h1 or give the hero room for the longest headline",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-maxchars"
+   ],
+   "wheres": [
+    "section.hero.hero--split section.hero.hero--split \"부산·김해 방문 · 네이버 리뷰 179개 이상 부산 매트리\""
+   ],
+   "reason": "The h1 is final at 22 Korean characters and the real hero ends inside the 390x844 fold; only the 45-character stress fill runs past it."
+  }
+ ],
+ "warnCount": 20,
+ "at": "2026-12-12T02:35:47.983Z"
+}

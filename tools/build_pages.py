@@ -192,7 +192,7 @@ open('index.html','w').write(page('index.html','부산 매트리스 청소·부�
 
 # ---------- services
 FAQ=[('예약·가격',[('스팀 케어에 추가금이 있나요?','없습니다. 고온 스팀은 추가금 없는 정찰제로 진행합니다.'),('예약은 어떻게 하나요?','네이버 예약에서 날짜와 시간을 고르시거나 전화로 문의해 주세요.'),('가격은 항상 같은가요?','네. 2026년 가격표 금액 그대로이며, 출장비가 포함된 금액입니다. 오염이 심하다는 이유로 추가금을 받지 않습니다.'),('소파 크기는 어떻게 재나요?','가격 페이지의 측정 가이드를 참고해 주세요. 소파 가로 길이 기준으로 인원수를 정합니다.')]),
-('케어·공정',[('케어는 어떤 순서로 진행되나요?','자외선 살균(UV-C) → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무 순서로 진행합니다.'),('가죽 소파도 가능한가요?','가능합니다. 클리닝 후 보호크림까지 한 번에 진행합니다.'),('케어 후 건조는 얼마나 걸리나요?','소재·실내 습도·계절에 따라 차이가 있지만 일반적으로 반나절~하루 정도 걸립니다. 환기와 선풍기·제습기를 함께 쓰시면 빨라집니다.'),('얼마나 자주 맡기면 좋나요?','6개월에 한 번을 권장합니다. 아이나 반려동물이 있는 집은 3~4개월에 한 번을 권장합니다.'),('진드기·빈대·좀벌레도 케어되나요?','네, 집먼지진드기를 비롯한 진드기와 빈대·좀벌레 케어도 가능합니다.')]),
+('케어·공정',[('케어는 어떤 순서로 진행되나요?','자외선 살균(UV-C) → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무 순서로 진행합니다.'),('가죽 소파도 가능한가요?','가능합니다. 클리닝 후 보호크림까지 한 번에 진행합니다.'),('케어 후 건조는 얼마나 걸리나요?','소재·실내 습도·계절에 따라 차이가 있지만 일반적으로 반나절~하루 정도 걸립니다. 환기와 선풍기·제습기를 함께 쓰시면 빨라집니다.'),('얼마나 자주 맡기면 좋나요?','6개월에 한 번을 권장합니다. 아이나 반려동물이 있는 집은 3~4개월에 한 번을 권장합니다.'),('진드기·빈대·좀벌레도 케어되나요?','네, 집먼지진드기를 비롯한 진드기와 빈대·좀벌레 케어도 가능합니다.'),('소파·매트리스에서 좀벌레가 나왔어요.','좀벌레는 어둡고 습한 곳을 좋아하고 먼지·각질·머리카락 같은 유기물을 먹습니다. 먹이가 될 유기물을 제거하고 약으로 퇴치한 뒤 숨기 좋은 틈까지 조치하며, 살균에도 비중을 두어 케어합니다.'),('매트리스·소파에 혈흔(핏자국)이 생겼어요.','키친타올이나 휴지, 마른 수건으로 덮어 혈액을 흡수시킨 뒤 빠른 시간 안에 연락해 주세요. 혈액은 단백질이 변성되면 완벽히 지워지지 않을 수 있습니다.'),('옷 때문에 소파에 이염이 생겼어요.','이염 얼룩은 시간이 오래 지나면 복원이 힘듭니다. 생기자마자 빠르게 케어를 받으시면 깨끗하게 지울 수 있습니다.'),('아이·반려동물 소변 얼룩과 냄새도 지워지나요?','소변 얼룩은 빠른 시간 안에 청소할수록 얼룩과 냄새를 함께 없애기 좋습니다. 마르면 냄새 성분이 섬유 안쪽에 남는 경우가 많아, 겉만 닦지 마시고 연락 주세요.')]),
 ('지역·방문',[('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 부산·김해 지역을 방문합니다.'),('작업 시간은 얼마나 걸리나요?','2시간 정도 걸립니다. 오염 정도에 따라 더 길어질 수 있습니다.'),('방문 전에 준비할 것이 있나요?','방문 전 보내 드리는 안내 문자에 따라 차량 등록을 해 주시고, 매트리스·소파 위의 커버와 쿠션 등은 미리 정리해 주세요.'),('전화로도 문의할 수 있나요?','가능합니다. 측정이 어렵거나 구성이 특이하면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.')])]
 FAQHTML='<div class="tabs" role="tablist" data-tabs>'+''.join(f'<button role="tab">{c}</button>' for c,_ in FAQ)+'</div>'+''.join(f'<div class="panel faq{" on" if n==0 else ""}">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qs)+'</div>' for n,(_,qs) in enumerate(FAQ))
 FAQLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for _,qs in FAQ for q,a in qs]}
@@ -316,7 +316,7 @@ def _case(c):
 <a class="more" href="{e(c['url'])}" target="_blank" rel="noopener">사진과 함께 블로그 원문 보기 →</a></article>"""
 CSLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":c['q'],"acceptedAnswer":{"@type":"Answer","text":c['a']}} for c in CS]}
 nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="UV-C 자외선 살균"><div class="wrap st"><p class="eyebrow">NEWS</p><h1>작업 <em>내역</em></h1><p class="lead">블로그의 최신 작업 후기와 인스타그램 릴스, 모든 채널을 한곳에서.</p></div></section>
-<section id="best"><div class="wrap"><p class="eyebrow rv">BEST CASES</p><h2 class="rv">대표 작업 사례 6선</h2><p class="sub rv">부산·김해에서 실제로 케어한 현장을 오염 종류별로 정리했습니다.</p>
+<section id="best"><div class="wrap"><p class="eyebrow rv">BEST CASES</p><h2 class="rv">대표 작업 사례 {len(CS)}선</h2><p class="sub rv">부산·김해에서 실제로 케어한 현장을 오염 종류별로 정리했습니다.</p>
 <div class="grid g2" style="gap:28px;align-items:start;margin-top:28px">{''.join(_case(c) for c in CS)}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="grid g2" style="grid-template-columns:1.5fr 1fr;gap:40px;align-items:start">
 <div id="blog"><p class="eyebrow rv">BLOG</p><div class="nhead"><div class="tl2"><h2 class="rv" style="font-size:30px">블로그 최신 글</h2><a class="blk" href="{BLOGU}" target="_blank" rel="noopener">{NB_SVG}<span>블로그 바로가기 →</span></a></div>{KCHIPS}</div><p class="rvnote">카드를 누르시면 내용을 확인하실 수 있습니다.</p><div class="plist" id="nlist" style="margin-top:18px">{NLIST}</div><nav class="pager" id="npager" aria-label="블로그 글 페이지"></nav></div>
@@ -330,7 +330,7 @@ nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="UV-
 <a class="chan rv" href="tel:01080486321"><span><b>전화 연결</b><small>바로 상담하기</small></span>→</a></div></div></section>
 {band()}'''
 nw=nw.replace('<div class="grid g2" style="grid-template-columns:1.5fr 1fr;','<div class="grid g2 nwg" style="grid-template-columns:1.5fr 1fr;')
-open('news.html','w').write(page('news.html','작업 내역 | 부산 매트리스·소파 스팀청소 클린솔루션','클린솔루션 대표 작업 사례 6선과 블로그 최신 작업글, 인스타그램 릴스, 전 채널 바로가기.',nw,extra=ld(CSLD)))
+open('news.html','w').write(page('news.html','작업 내역 | 부산 매트리스·소파 스팀청소 클린솔루션',f'클린솔루션 대표 작업 사례 {len(CS)}선과 블로그 최신 작업글, 인스타그램 릴스, 전 채널 바로가기.',nw,extra=ld(CSLD)))
 
 open('cases.html','w',encoding='utf-8').write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>대표 작업 사례 | 클린솔루션</title><meta name="robots" content="noindex"><link rel="canonical" href="https://clean-solution.co.kr/news.html#best"><meta http-equiv="refresh" content="0;url=news.html#best"></head><body><p><a href="news.html#best">대표 작업 사례는 작업 내역 페이지로 옮겼습니다.</a></p></body></html>')
 

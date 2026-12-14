@@ -116,7 +116,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 {body}
 </main>
 <footer><div class="wrap">
-<div><b>클린솔루션</b><p>부산 강서구 명지동 기반<br>부산 전역·김해 방문 케어</p><p><a href="privacy.html">개인정보처리방침</a></p></div>
+<div><b>클린솔루션</b><p>부산 전역·김해 방문 케어</p><p><a href="privacy.html">개인정보처리방침</a></p></div>
 <div><b>페이지</b>{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</div>
 <div><b>채널</b><a href="{BK}" target="_blank" rel="noopener">네이버 예약</a><a href="https://blog.naver.com/home_care_solution" target="_blank" rel="noopener">네이버 블로그</a><a href="https://m.place.naver.com/place/2029701200/home" target="_blank" rel="noopener">네이버 플레이스</a><a href="https://www.instagram.com/119sofa/" target="_blank" rel="noopener">인스타그램 @119sofa</a><a href="tel:{TELH}">전화 {TELS}</a><a href="sms:{TELH}">문자로 사진견적</a></div>
 <div class="biz"><p>{BIZLINE}</p><p>{BIZADDR}</p><p>© 2026 Clean Solution. All rights reserved.</p></div>

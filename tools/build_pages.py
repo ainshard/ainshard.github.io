@@ -25,7 +25,7 @@ try:
     _rs=json.load(open('/home/ubuntu/blog_bot/seo_review_history.json'))['series'][-1]; REVTOTAL=int(_rs['visitor_reviews'])+int(_rs['blog_reviews'])
 except Exception:
     REVTOTAL=178
-NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.load(open('data/reviews.json'))
+NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.loads(json.dumps(json.load(open('data/reviews.json')),ensure_ascii=False).replace('비치움 클린솔루션','클린솔루션').replace('비치움','클린솔루션'))  # 2026-12-19 #35793 옛 상호 치환
 KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','100% 만족','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
 NVHL=next((c.get('hl',{}) for c in REV['channels'] if c['id']=='naver'),{})
 def _hl(t,pick=None):
@@ -294,7 +294,7 @@ rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="�
 <div class="grid g3" id="rlist">{''.join(rcard(x," rv in post",f' data-k="{x[0]}"') for x in reviews_all())}</div><nav class="pager" id="rpager" aria-label="후기 페이지"></nav>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
 {band()}'''
-open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv,extra=ld(RVLD)))
+open('reviews.html','w').write(page('reviews.html','고객 후기 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소 네이버 플레이스·당근·숨고 고객 후기 모음. 클린솔루션 실제 방문 후기.',rv))  # 2026-12-19 #35793: JSON-LD 2→1(page() 공통 LB 블록만, RVLD 중복 제거)
 
 # ---------- news
 NLIST=''.join(f'<a class="post" data-k="{_h.escape(p["kind"])}" href="{_h.escape(p["url"])}" target="_blank" rel="noopener"><span><b>{_h.escape(p["title"])}</b><small>{_h.escape(p["date"])}</small></span><span class="k">{_h.escape(p["kind"])}</span></a>' for p in ALLP)

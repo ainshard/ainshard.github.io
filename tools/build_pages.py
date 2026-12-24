@@ -1,5 +1,5 @@
 import re,os,json
-os.chdir('/home/ubuntu/ai-studio/site_clean_solution_work/repo')
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 이 파일이 있는 저장소에만 쓴다. 전에는 어디서 돌려도 원래 저장소에 써져 밤 자동 갱신에 섞일 수 있었다(2026-12-24)
 import hashlib as _hl; CSSV=_hl.md5(open('css/style.css','rb').read()).hexdigest()[:8]  # 캐시 무효화(형원님 2026-12-12: 발행 후 화면 안 바뀜)
 BK='https://booking.naver.com/booking/13/bizes/1701528'
 VER='<meta name="business-profile-verification" content="1IsJrJ72BEPwMk8QyOMPv__3uKU5G9s9trcU1wVb_5I"><meta name="naver-site-verification" content="e8f8cdb29af5e98bee598ea197807dca4ca594b0" />'
@@ -30,7 +30,7 @@ except Exception:
 NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.loads(re.sub(r'\s*0507[-.\s]?\d{3,4}[-.\s]?\d{4}','',json.dumps(json.load(open('data/reviews.json')),ensure_ascii=False)).replace('비치움 클린솔루션','클린솔루션').replace('비치움','클린솔루션'))  # 2026-12-19 #35793 옛 상호 치환 · 2026-12-24 후기 속 플레이스 번호(0507) 가림(홈페이지 번호와 나눠 쓰기)
 KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
 NVHL=next((c.get('hl',{}) for c in REV['channels'] if c['id']=='naver'),{})
-NOHL=re.compile('%|비염|아토피|알러지|알레르기')  # 손님 말은 그대로 두되 과장·건강 이야기는 굵게 하지 않는다
+NOHL=re.compile('%|비염|아토피|알러지|알레르기|살균소독|살균도|흔적|안전한')  # 손님 말은 그대로 두되 과장·건강 이야기는 굵게 하지 않는다
 def _hl(t,pick=None):
     m=[]
     for k in (pick or KEY):
@@ -214,14 +214,14 @@ open('index.html','w').write(page('index.html','부산 매트리스 청소·부�
 
 # ---------- services
 FAQ=[('예약·가격',[('스팀 케어에 추가금이 있나요?','없습니다. 고온 스팀은 추가금 없는 정찰제로 진행합니다.'),('예약은 어떻게 하나요?','네이버 예약에서 날짜와 시간을 고르시거나 전화로 문의해 주세요.'),('가격은 항상 같은가요?','네. 2026년 가격표 금액 그대로이며, 출장비가 포함된 금액입니다. 오염이 심하다는 이유로 추가금을 받지 않습니다.'),('소파 크기는 어떻게 재나요?','가격 페이지의 측정 가이드를 참고해 주세요. 소파 가로 길이 기준으로 인원수를 정합니다.')]),
-('케어·공정',[('케어는 어떤 순서로 진행되나요?','자외선 살균(UV-C) → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무 순서로 진행합니다.'),('가죽 소파도 가능한가요?','가능합니다. 클리닝 후 보호크림까지 한 번에 진행합니다.'),('케어 후 건조는 얼마나 걸리나요?','소재·실내 습도·계절에 따라 차이가 있지만 일반적으로 반나절~하루 정도 걸립니다. 환기와 선풍기·제습기를 함께 쓰시면 빨라집니다.'),('얼마나 자주 맡기면 좋나요?','6개월에 한 번을 권장합니다. 아이나 반려동물이 있는 집은 3~4개월에 한 번을 권장합니다.'),('진드기·빈대·좀벌레도 케어되나요?','네, 집먼지진드기를 비롯한 진드기와 빈대·좀벌레 케어도 가능합니다.'),('소파·매트리스에서 좀벌레가 나왔어요.','좀벌레는 어둡고 습한 곳을 좋아하고 먼지·각질·머리카락 같은 유기물을 먹습니다. 먹이가 될 유기물을 치우고 숨기 좋은 틈까지 청소하며, 살균에도 비중을 두어 케어합니다.'),('매트리스·소파에 혈흔(핏자국)이 생겼어요.','키친타올이나 휴지, 마른 수건으로 덮어 혈액을 흡수시킨 뒤 사진을 보내 주시면 상태를 보고 안내해 드립니다. 혈액은 단백질이 변성되면 완벽히 지워지지 않을 수 있습니다.'),('옷 때문에 소파에 이염이 생겼어요.','이염 얼룩은 시간이 오래 지나면 복원이 힘듭니다. 생기자마자 빠르게 케어를 받으시면 깨끗하게 지울 수 있습니다.'),('아이·반려동물 소변 얼룩과 냄새도 지워지나요?','소변 얼룩은 빠른 시간 안에 청소할수록 얼룩과 냄새를 함께 없애기 좋습니다. 마르면 냄새 성분이 섬유 안쪽에 남는 경우가 많아, 겉만 닦지 마시고 연락 주세요.')]),
+('케어·공정',[('케어는 어떤 순서로 진행되나요?','자외선 살균(UV-C) → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무 순서로 진행합니다.'),('가죽 소파도 가능한가요?','가능합니다. 클리닝 후 보호크림까지 한 번에 진행합니다.'),('케어 후 건조는 얼마나 걸리나요?','소재·실내 습도·계절에 따라 차이가 있지만 일반적으로 반나절~하루 정도 걸립니다. 환기와 선풍기·제습기를 함께 쓰시면 빨라집니다.'),('얼마나 자주 맡기면 좋나요?','6개월에 한 번을 권장합니다. 아이나 반려동물이 있는 집은 3~4개월에 한 번을 권장합니다.'),('진드기·빈대·좀벌레도 케어되나요?','네, 집먼지진드기와 빈대·좀벌레가 걱정되는 가구도 케어해 드립니다. 다만 저희는 방역 업체가 아니어서, 벌레를 없애는 일은 구청에 신고한 소독업체에 맡겨 주세요.'),('소파·매트리스에서 좀벌레가 나왔어요.','좀벌레는 어둡고 습한 곳을 좋아하고 먼지·각질·머리카락 같은 유기물을 먹습니다. 먹이가 될 유기물을 치우고 숨기 좋은 틈까지 청소합니다.'),('매트리스·소파에 혈흔(핏자국)이 생겼어요.','키친타올이나 휴지, 마른 수건으로 덮어 혈액을 흡수시킨 뒤 사진을 보내 주시면 상태를 보고 안내해 드립니다. 혈액은 단백질이 변성되면 완벽히 지워지지 않을 수 있습니다.'),('옷 때문에 소파에 이염이 생겼어요.','이염 얼룩은 시간이 오래 지나면 복원이 힘들고, 원단에 따라 자국이 남을 수 있습니다. 문지르지 마시고 사진을 보내 주시면 상태를 보고 안내해 드립니다.'),('아이·반려동물 소변 얼룩과 냄새도 지워지나요?','소변 얼룩은 빠른 시간 안에 청소할수록 얼룩과 냄새를 함께 없애기 좋습니다. 마르면 냄새 성분이 섬유 안쪽에 남는 경우가 많아, 겉만 닦지 마시고 연락 주세요.')]),
 ('지역·방문',[('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 부산·김해 지역을 방문합니다.'),('작업 시간은 얼마나 걸리나요?','2시간 정도 걸립니다. 오염 정도에 따라 더 길어질 수 있습니다.'),('방문 전에 준비할 것이 있나요?','방문 전 보내 드리는 안내 문자에 따라 차량 등록을 해 주시고, 매트리스·소파 위의 커버와 쿠션 등은 미리 정리해 주세요.'),('전화로도 문의할 수 있나요?','가능합니다. 측정이 어렵거나 구성이 특이하면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.')])]
 FAQHTML='<div class="tabs" role="tablist" data-tabs>'+''.join(f'<button role="tab">{c}</button>' for c,_ in FAQ)+'</div>'+''.join(f'<div class="panel faq{" on" if n==0 else ""}">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qs)+'</div>' for n,(_,qs) in enumerate(FAQ))
 FAQLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for _,qs in FAQ for q,a in qs]}
 steps=[('자외선 살균 (UV-C)','자외선으로 표면 살균. 모든 작업에 기본으로 들어갑니다.','BASIC'),('오염진단','작업 전 오염 상태와 소재를 꼼꼼히 확인합니다.','CHECK'),('건식 케어','진동 흡입으로 섬유 속 먼지와 오염물을 먼저 걷어냅니다.','DRY'),('습식 케어','깊이 밴 얼룩과 냄새를 맑은 물이 나올 때까지 반복 세정하고 오염수를 흡입합니다.','UNTIL CLEAR'),('고온 스팀','고온의 수증기로 찌든 때를 불려 걷어냅니다. 추가금 없음. (가죽 제외)','NO EXTRA FEE'),('피톤치드 연무','마무리 향까지 기본으로 제공합니다.','BASIC')]
 tl=''.join(f'<li class="rv" style="--d:{i*.05}s"><div><b>{a}</b><span>{b}</span><br><span class="tag">{c}</span></div></li>' for i,(a,b,c) in enumerate(steps))
 sv=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_sofa.jpg" alt="패브릭 소파 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">SERVICE PROCESS</p><h1>눈에 보이는 곳부터,<br><em>속까지</em> 6단계</h1><p class="lead">UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무.<br><b class="hlem">스팀 추가금 없는</b> 정찰제로 진행하는 부산 매트리스 청소·부산 소파 청소 공정입니다.</p></div></section>
-<section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px"><div class="rv"><p class="eyebrow">BRAND PHILOSOPHY</p><h2>처음처럼,<br>더 깨끗하게.</h2></div><div class="rv"><p class="lead" style="margin:0 0 16px">클린솔루션의 케어는 '매일 닿는 일상의 공간'에서 출발합니다.</p><p style="margin:0">부산 매트리스 청소, 부산 소파 청소(패브릭·가죽), 카페트를 대상으로, 얼룩·냄새 제거와 집먼지진드기 살균을 한 번의 방문에 끝냅니다. 공정을 쪼개 옵션으로 팔지 않고, 필요한 단계를 처음부터 기본으로 담았습니다.</p></div></div></div></section>
+<section><div class="wrap"><div class="grid g2" style="align-items:center;gap:56px"><div class="rv"><p class="eyebrow">BRAND PHILOSOPHY</p><h2>처음처럼,<br>더 깨끗하게.</h2></div><div class="rv"><p class="lead" style="margin:0 0 16px">클린솔루션의 케어는 '매일 닿는 일상의 공간'에서 출발합니다.</p><p style="margin:0">부산 매트리스 청소, 부산 소파 청소(패브릭·가죽), 카페트를 대상으로, 얼룩·냄새 제거와 집먼지진드기 케어를 한 번의 방문에 끝냅니다. 공정을 쪼개 옵션으로 팔지 않고, 필요한 단계를 처음부터 기본으로 담았습니다.</p></div></div></div></section>
 <section><div class="wrap"><p class="eyebrow rv">PROCESS</p><h2 class="rv">케어 공정</h2><p class="sub rv">'스팀케어'는 고온의 수증기로 찌든 때를 불려 걷어냅니다. 상태에 따라 선택 가능한 구성은 가격표를 확인해 주세요.</p><ol class="tl">{tl}</ol></div></section>
 <section class="dk"><div class="wrap"><p class="eyebrow rv">REAL WORK</p><h2 class="rv">실제 작업 사진으로 보는 공정</h2><p class="sub rv">건식·습식·스팀, 세 가지 핵심 공정입니다. 모두 실제 작업 현장 사진이에요.</p>
 <div class="grid g3">

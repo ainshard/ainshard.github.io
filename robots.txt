@@ -9,6 +9,8 @@ User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: CCBot
 Disallow: /tools/
+Disallow: /data/
+Allow: /data/cases.json
 Allow: /
 
 Sitemap: https://clean-solution.co.kr/sitemap.xml

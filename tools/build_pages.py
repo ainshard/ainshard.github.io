@@ -8,6 +8,8 @@ BIZLINE='상호 클린솔루션 · 대표 송형원 · 사업자등록번호 459
 BIZADDR='사업장 부산 강서구 명지국제7로 133 · 부산 전역·김해 방문 케어'
 NAV=[('index.html','홈'),('services.html','케어 공정'),('pricing.html','가격'),('reviews.html','후기'),('news.html','소식')]
 LB={"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://clean-solution.co.kr/#business","name":"클린솔루션","legalName":"클린솔루션","url":"https://clean-solution.co.kr/","image":"https://clean-solution.co.kr/img/logo.png","description":"부산·김해 매트리스·소파·카페트 방문 스팀 케어. UV-C 살균, 고온 스팀(추가금 없음), 피톤치드 마무리.","telephone":"+82-10-8048-6321","address":{"@type":"PostalAddress","addressLocality":"강서구 명지동","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":[{"@type":"City","name":"부산광역시"},{"@type":"AdministrativeArea","name":"부산 강서구"},{"@type":"AdministrativeArea","name":"부산 강서구 명지동"},{"@type":"AdministrativeArea","name":"부산 사하구"},{"@type":"AdministrativeArea","name":"부산 해운대구"},{"@type":"AdministrativeArea","name":"부산 수영구"},{"@type":"AdministrativeArea","name":"부산 동래구"},{"@type":"AdministrativeArea","name":"부산 부산진구"},{"@type":"AdministrativeArea","name":"부산 연제구"},{"@type":"City","name":"김해시"}],"priceRange":"₩25,000~₩210,000","sameAs":["https://blog.naver.com/home_care_solution","https://m.place.naver.com/place/2029701200/home","https://www.instagram.com/119sofa/"]}
+# 첫 화면에만 붙이는 업체 정보: 주소·24시간 영업(형원님 승인 #35799)·로고. 네이버 안내대로 같은 주소를 여러 쪽에 되풀이하지 않는다.
+LBHOME={**LB,"logo":"https://clean-solution.co.kr/img/logo.png","address":{**LB["address"],"streetAddress":"명지국제7로 133"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}}
 def _j(f):
     try: return json.dumps(json.load(open(f)),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     except Exception: return 'null'
@@ -25,8 +27,8 @@ try:
     _rs=json.load(open('/home/ubuntu/blog_bot/seo_review_history.json'))['series'][-1]; REVTOTAL=int(_rs['visitor_reviews'])+int(_rs['blog_reviews'])
 except Exception:
     REVTOTAL=178
-NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.loads(json.dumps(json.load(open('data/reviews.json')),ensure_ascii=False).replace('비치움 클린솔루션','클린솔루션').replace('비치움','클린솔루션'))  # 2026-12-19 #35793 옛 상호 치환
-KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','100% 만족','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
+NEWS=json.load(open('data/news.json'))['posts']; ALLP=json.load(open('data/news.json')).get('all',[]); REV=json.loads(re.sub(r'\s*0507[-.\s]?\d{3,4}[-.\s]?\d{4}','',json.dumps(json.load(open('data/reviews.json')),ensure_ascii=False)).replace('비치움 클린솔루션','클린솔루션').replace('비치움','클린솔루션'))  # 2026-12-19 #35793 옛 상호 치환 · 2026-12-24 후기 속 플레이스 번호(0507) 가림(홈페이지 번호와 나눠 쓰기)
+KEY=['맑은 물이 나올 때까지','때가 빠질 때까지','하얀물로 될 때까지','구정물을 보고 깜짝 놀랐어요','피톤치드','살균소독','추가금 없이','안전한 세정제','악취가 사라진','냄새도 잡혀서','스팀케어','UV-C 살균','UV 살균','땀이 송글송글','더 깨끗하게 청소된 게 티가 나네요','꼼꼼하게']
 NVHL=next((c.get('hl',{}) for c in REV['channels'] if c['id']=='naver'),{})
 def _hl(t,pick=None):
     m=[]
@@ -78,6 +80,13 @@ def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_asci
 def _fb(m):
     t=m.group(0)
     return t if 'onerror' in t else t[:-1]+' onerror="this.onerror=null;this.src=\'img/logo.png\';this.style.objectFit=\'contain\'">'
+SITE='https://clean-solution.co.kr/'
+def _crumb(fn,title):
+    # 첫 화면은 WebSite, 나머지는 '홈 > 메뉴 이름'
+    if fn=='index.html':
+        return {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"#website","name":LB["name"],"url":SITE,"inLanguage":"ko-KR","publisher":{"@id":LB["@id"]}}
+    nm=dict(NAV).get(fn) or title.split('|')[0].strip()
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":SITE},{"@type":"ListItem","position":2,"name":nm,"item":SITE+fn}]}
 def page(fn,title,desc,body,body_cls='',extra=''):
     body=re.sub(r'<img [^>]*src="img/[^"]+"[^>]*>',_fb,body)
     nav=''.join(f'<a href="{h}"{" class=on aria-current=page" if h==fn else ""}>{t}</a>' for h,t in NAV)
@@ -87,6 +96,7 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <meta charset="utf-8">
 {VER}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
@@ -94,6 +104,9 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clean-solution.co.kr/{'' if fn=='index.html' else fn}">
 <meta property="og:image" content="https://clean-solution.co.kr/img/logo.png">
+<meta property="og:image:width" content="639">
+<meta property="og:image:height" content="430">
+<meta property="og:image:alt" content="클린솔루션 로고">
 <meta property="og:site_name" content="클린솔루션">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -102,7 +115,8 @@ def page(fn,title,desc,body,body_cls='',extra=''):
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/favicon-180.png">
 <link rel="canonical" href="https://clean-solution.co.kr/{"" if fn=="index.html" else fn}">
 <link rel="stylesheet" href="css/style.css?v={CSSV}"><noscript><style>.panel{{display:block}}.panel.faq{{display:grid}}</style></noscript>
-{ld(LB)}
+{ld(LBHOME if fn=='index.html' else LB)}
+{ld(_crumb(fn,title))}
 {extra}
 </head>
 <body>
@@ -157,9 +171,9 @@ idx=f'''<section class="hero dk photo"><img class="hero-bg" src="img/hero.jpg" a
 </div>
 <div class="cs" id="cs" role="region" aria-roledescription="카드 스택" aria-label="작업 사례와 공정 비교">
 <div class="cs-stage">
-<article class="cs-card" data-p="0"><span class="cs-tag">작업 사례</span><h3 data-post="0">{news_card_txt(0)[0]}</h3><p data-date="0">{news_card_txt(0)[1]}</p><a class="more" data-link="0" href="{news_card_txt(0)[2]}" target="_blank" rel="noopener">후기 보러가기 →</a></article>
+<article class="cs-card" data-p="0"><span class="cs-tag">작업 사례</span><h3 data-post="0">{news_card_txt(0)[0]}</h3><p data-date="0">{news_card_txt(0)[1]}</p><a class="more" data-link="0" href="{news_card_txt(0)[2]}" target="_blank" rel="noopener">작업 기록 보기 →</a></article>
 <article class="cs-card dark" data-p="1"><span class="cs-tag">BEFORE · AFTER</span><h3>청소 전후, 사진으로 확인하세요</h3><div class="cmp" role="group" aria-label="매트리스 청소 전후 사진 비교"><div class="pane b"><img src="img/mat2_before.jpg" alt="매트리스 청소 전"></div><div class="pane a"><img src="img/mat2_after.jpg" alt="매트리스 청소 후"></div><span class="lab l">청소 전</span><span class="lab r">청소 후</span><div class="hdl"></div><input type="range" min="0" max="100" value="50" aria-label="비교 슬라이더"></div><p style="font-size:12.5px">실제 작업 사진 · 매트리스</p></article>
-<article class="cs-card" data-p="2"><span class="cs-tag">작업 사례</span><h3 data-post="1">{news_card_txt(1)[0]}</h3><p data-date="1">{news_card_txt(1)[1]}</p><a class="more" data-link="1" href="{news_card_txt(1)[2]}" target="_blank" rel="noopener">후기 보러가기 →</a></article>
+<article class="cs-card" data-p="2"><span class="cs-tag">작업 사례</span><h3 data-post="1">{news_card_txt(1)[0]}</h3><p data-date="1">{news_card_txt(1)[1]}</p><a class="more" data-link="1" href="{news_card_txt(1)[2]}" target="_blank" rel="noopener">작업 기록 보기 →</a></article>
 </div>
 <div class="cs-ctl"><button type="button" data-cs="prev" aria-label="이전 카드">←</button><button type="button" data-cs="next" aria-label="다음 카드">→</button><div class="cs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
 </div>
@@ -198,7 +212,7 @@ open('index.html','w').write(page('index.html','부산 매트리스 청소·부�
 
 # ---------- services
 FAQ=[('예약·가격',[('스팀 케어에 추가금이 있나요?','없습니다. 고온 스팀은 추가금 없는 정찰제로 진행합니다.'),('예약은 어떻게 하나요?','네이버 예약에서 날짜와 시간을 고르시거나 전화로 문의해 주세요.'),('가격은 항상 같은가요?','네. 2026년 가격표 금액 그대로이며, 출장비가 포함된 금액입니다. 오염이 심하다는 이유로 추가금을 받지 않습니다.'),('소파 크기는 어떻게 재나요?','가격 페이지의 측정 가이드를 참고해 주세요. 소파 가로 길이 기준으로 인원수를 정합니다.')]),
-('케어·공정',[('케어는 어떤 순서로 진행되나요?','자외선 살균(UV-C) → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무 순서로 진행합니다.'),('가죽 소파도 가능한가요?','가능합니다. 클리닝 후 보호크림까지 한 번에 진행합니다.'),('케어 후 건조는 얼마나 걸리나요?','소재·실내 습도·계절에 따라 차이가 있지만 일반적으로 반나절~하루 정도 걸립니다. 환기와 선풍기·제습기를 함께 쓰시면 빨라집니다.'),('얼마나 자주 맡기면 좋나요?','6개월에 한 번을 권장합니다. 아이나 반려동물이 있는 집은 3~4개월에 한 번을 권장합니다.'),('진드기·빈대·좀벌레도 케어되나요?','네, 집먼지진드기를 비롯한 진드기와 빈대·좀벌레 케어도 가능합니다.'),('소파·매트리스에서 좀벌레가 나왔어요.','좀벌레는 어둡고 습한 곳을 좋아하고 먼지·각질·머리카락 같은 유기물을 먹습니다. 먹이가 될 유기물을 제거하고 약으로 퇴치한 뒤 숨기 좋은 틈까지 조치하며, 살균에도 비중을 두어 케어합니다.'),('매트리스·소파에 혈흔(핏자국)이 생겼어요.','키친타올이나 휴지, 마른 수건으로 덮어 혈액을 흡수시킨 뒤 빠른 시간 안에 연락해 주세요. 혈액은 단백질이 변성되면 완벽히 지워지지 않을 수 있습니다.'),('옷 때문에 소파에 이염이 생겼어요.','이염 얼룩은 시간이 오래 지나면 복원이 힘듭니다. 생기자마자 빠르게 케어를 받으시면 깨끗하게 지울 수 있습니다.'),('아이·반려동물 소변 얼룩과 냄새도 지워지나요?','소변 얼룩은 빠른 시간 안에 청소할수록 얼룩과 냄새를 함께 없애기 좋습니다. 마르면 냄새 성분이 섬유 안쪽에 남는 경우가 많아, 겉만 닦지 마시고 연락 주세요.')]),
+('케어·공정',[('케어는 어떤 순서로 진행되나요?','자외선 살균(UV-C) → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무 순서로 진행합니다.'),('가죽 소파도 가능한가요?','가능합니다. 클리닝 후 보호크림까지 한 번에 진행합니다.'),('케어 후 건조는 얼마나 걸리나요?','소재·실내 습도·계절에 따라 차이가 있지만 일반적으로 반나절~하루 정도 걸립니다. 환기와 선풍기·제습기를 함께 쓰시면 빨라집니다.'),('얼마나 자주 맡기면 좋나요?','6개월에 한 번을 권장합니다. 아이나 반려동물이 있는 집은 3~4개월에 한 번을 권장합니다.'),('진드기·빈대·좀벌레도 케어되나요?','네, 집먼지진드기를 비롯한 진드기와 빈대·좀벌레 케어도 가능합니다.'),('소파·매트리스에서 좀벌레가 나왔어요.','좀벌레는 어둡고 습한 곳을 좋아하고 먼지·각질·머리카락 같은 유기물을 먹습니다. 먹이가 될 유기물을 치우고 숨기 좋은 틈까지 청소하며, 살균에도 비중을 두어 케어합니다.'),('매트리스·소파에 혈흔(핏자국)이 생겼어요.','키친타올이나 휴지, 마른 수건으로 덮어 혈액을 흡수시킨 뒤 빠른 시간 안에 연락해 주세요. 혈액은 단백질이 변성되면 완벽히 지워지지 않을 수 있습니다.'),('옷 때문에 소파에 이염이 생겼어요.','이염 얼룩은 시간이 오래 지나면 복원이 힘듭니다. 생기자마자 빠르게 케어를 받으시면 깨끗하게 지울 수 있습니다.'),('아이·반려동물 소변 얼룩과 냄새도 지워지나요?','소변 얼룩은 빠른 시간 안에 청소할수록 얼룩과 냄새를 함께 없애기 좋습니다. 마르면 냄새 성분이 섬유 안쪽에 남는 경우가 많아, 겉만 닦지 마시고 연락 주세요.')]),
 ('지역·방문',[('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 부산·김해 지역을 방문합니다.'),('작업 시간은 얼마나 걸리나요?','2시간 정도 걸립니다. 오염 정도에 따라 더 길어질 수 있습니다.'),('방문 전에 준비할 것이 있나요?','방문 전 보내 드리는 안내 문자에 따라 차량 등록을 해 주시고, 매트리스·소파 위의 커버와 쿠션 등은 미리 정리해 주세요.'),('전화로도 문의할 수 있나요?','가능합니다. 측정이 어렵거나 구성이 특이하면 전화로 문의해 주세요. 상황에 맞춰 안내해 드립니다.')])]
 FAQHTML='<div class="tabs" role="tablist" data-tabs>'+''.join(f'<button role="tab">{c}</button>' for c,_ in FAQ)+'</div>'+''.join(f'<div class="panel faq{" on" if n==0 else ""}">'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qs)+'</div>' for n,(_,qs) in enumerate(FAQ))
 FAQLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for _,qs in FAQ for q,a in qs]}
@@ -275,7 +289,7 @@ def _offers():
             for i,v in enumerate(re.findall(r'<td>([\d,]+)원</td>',tds)):
                 out.append({"@type":"Offer","name":f"{nm if '의자' in nm else h+' '+nm} ({modes[min(i,len(modes)-1)]})","price":v.replace(',',''),"priceCurrency":"KRW"})
     return out
-OFFERLD={"@context":"https://schema.org","@type":"Service","name":"매트리스·소파·카페트 방문 스팀청소","serviceType":"가구 스팀 청소","provider":{"@type":"LocalBusiness","@id":"https://clean-solution.co.kr/#business","name":LB["name"],"url":LB["url"],"telephone":LB["telephone"]},"areaServed":LB["areaServed"],"offers":{"@type":"AggregateOffer","priceCurrency":"KRW","lowPrice":"25000","highPrice":"210000","offers":_offers()}}
+OFFERLD={"@context":"https://schema.org","@type":"Service","name":"매트리스·소파·카페트 방문 스팀청소","serviceType":"가구 스팀 청소","provider":{"@type":"LocalBusiness","@id":"https://clean-solution.co.kr/#business","name":LB["name"],"url":LB["url"],"telephone":LB["telephone"]},"areaServed":LB["areaServed"],"offers":{"@type":"AggregateOffer","priceCurrency":"KRW","lowPrice":str(min(int(o["price"]) for o in _offers())),"highPrice":str(max(int(o["price"]) for o in _offers())),"offerCount":len(_offers()),"offers":_offers()}}
 open('pricing.html','w').write(page('pricing.html','가격 안내 | 부산 매트리스 청소·소파 청소 클린솔루션','부산 매트리스 청소·부산 소파 청소·카페트 스팀청소 가격표. 스팀 추가금 없는 정찰제.',pr,extra=ld(OFFERLD)+ld(_faq_ld(PR_QS))))
 
 # ---------- reviews
@@ -289,7 +303,7 @@ def _rev_ld():
     return out
 RVLD={"@context":"https://schema.org","@type":"LocalBusiness","name":LB["name"],"url":LB["url"],"image":LB["image"],"telephone":LB["telephone"],"address":LB["address"],"priceRange":LB["priceRange"],"areaServed":LB["areaServed"]}
 rv=f'''<section class="ph photo"><img class="hero-bg" src="img/phyto.jpg" alt="피톤치드 연무 마무리"><div class="wrap st"><p class="eyebrow">REVIEWS</p><h1>고객이 남긴 <em>진짜 후기</em></h1><p class="lead">부산 매트리스 청소·부산 소파 청소 후기를 네이버·당근·숨고에서 한곳에 모았습니다.</p></div></section>
-<section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">{len(reviews_all())} REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">네이버 플레이스 누적 리뷰 <b>{REVTOTAL}건</b> 중에서 채널별로 선별한 후기 <b>{len(reviews_all())}건</b>입니다. 후기 카드를 클릭하시면 <b class="hlg">실제 후기로 연결</b>됩니다.</p></div>{MQ}</section>
+<section style="background:#fff;padding-bottom:64px"><div class="wrap"><p class="eyebrow rv">{len(reviews_all())} REVIEWS</p><h2 class="rv">한눈에 보는 후기</h2><p class="sub rv">네이버 플레이스 {_rvc('naver')}건, 네이버 블로그 {_rvc('blog')}건, 당근 {_rvc('daangn')}건, 숨고 {_rvc('soomgo')}건, 모두 <b>{len(reviews_all())}건</b>을 모았습니다. 후기 카드를 클릭하시면 <b class="hlg">실제 후기로 연결</b>됩니다.</p></div>{MQ}</section>
 <section><div class="wrap"><div class="filters rv"><button class="on" data-f="all">전체 {len(reviews_all())}</button><button data-f="naver">네이버 {_rvc('naver')}</button><button data-f="blog">블로그 {_rvc('blog')}</button><button data-f="daangn">당근 {_rvc('daangn')}</button><button data-f="soomgo">숨고 {_rvc('soomgo')}</button></div>
 <div class="grid g3" id="rlist">{''.join(rcard(x," rv in post",f' data-k="{x[0]}"') for x in reviews_all())}</div><nav class="pager" id="rpager" aria-label="후기 페이지"></nav>
 <h2 style="margin-top:96px" class="rv">채널별 후기 바로가기</h2><div class="grid g3" id="chlinks" style="margin-top:24px">{CHL}</div></div></section>
@@ -322,7 +336,7 @@ def _case(c):
 <a class="more" href="{e(c['url'])}" target="_blank" rel="noopener">사진과 함께 블로그 원문 보기 →</a></article>"""
 CSLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":c['q'],"acceptedAnswer":{"@type":"Answer","text":c['a']}} for c in CS]}
 nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="UV-C 자외선 살균"><div class="wrap st"><p class="eyebrow">NEWS</p><h1>작업 <em>내역</em></h1><p class="lead">블로그의 최신 작업 후기와 인스타그램 릴스, 모든 채널을 한곳에서.</p></div></section>
-<section id="best"><div class="wrap"><p class="eyebrow rv">BEST CASES</p><h2 class="rv">대표 작업 사례 {len(CS)}선</h2><p class="sub rv">부산·김해에서 실제로 케어한 현장을 오염 종류별로 정리했습니다.</p>
+<section id="best"><div class="wrap"><p class="eyebrow rv">BEST CASES</p><h2 class="rv">대표 작업 사례 {len(CS)}선</h2><p class="sub rv">실제로 케어한 현장을 오염 종류별로 정리했습니다.</p>
 <div class="grid g2" style="gap:28px;align-items:start;margin-top:28px">{''.join(_case(c) for c in CS)}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="grid g2" style="grid-template-columns:1.5fr 1fr;gap:40px;align-items:start">
 <div id="blog"><p class="eyebrow rv">BLOG</p><div class="nhead"><div class="tl2"><h2 class="rv" style="font-size:30px">블로그 최신 글</h2><a class="blk" href="{BLOGU}" target="_blank" rel="noopener">{NB_SVG}<span>블로그 바로가기 →</span></a></div>{KCHIPS}</div><p class="rvnote">카드를 누르시면 내용을 확인하실 수 있습니다.</p><div class="plist" id="nlist" style="margin-top:18px">{NLIST}</div><nav class="pager" id="npager" aria-label="블로그 글 페이지"></nav></div>
@@ -338,7 +352,7 @@ nw=f'''<section class="ph photo"><img class="hero-bg" src="img/uvc.jpg" alt="UV-
 nw=nw.replace('<div class="grid g2" style="grid-template-columns:1.5fr 1fr;','<div class="grid g2 nwg" style="grid-template-columns:1.5fr 1fr;')
 open('news.html','w').write(page('news.html','작업 내역 | 부산 매트리스·소파 스팀청소 클린솔루션',f'클린솔루션 대표 작업 사례 {len(CS)}선과 블로그 최신 작업글, 인스타그램 릴스, 전 채널 바로가기.',nw,extra=ld(CSLD)))
 
-open('cases.html','w',encoding='utf-8').write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>대표 작업 사례 | 클린솔루션</title><meta name="robots" content="noindex"><link rel="canonical" href="https://clean-solution.co.kr/news.html#best"><meta http-equiv="refresh" content="0;url=news.html#best"></head><body><p><a href="news.html#best">대표 작업 사례는 작업 내역 페이지로 옮겼습니다.</a></p></body></html>')
+open('cases.html','w',encoding='utf-8').write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>대표 작업 사례 | 클린솔루션</title><meta name="robots" content="noindex"><link rel="canonical" href="https://clean-solution.co.kr/news.html"><meta http-equiv="refresh" content="0;url=news.html#best"></head><body><p><a href="news.html#best">대표 작업 사례는 작업 내역 페이지로 옮겼습니다.</a></p></body></html>')
 
 # ---------- privacy (개인정보처리방침, 형원님 지시 #27958·#27974)
 pvp='''<section class="ph"><div class="wrap st"><p class="eyebrow">PRIVACY</p><h1>개인정보 <em>처리방침</em></h1><p class="lead">클린솔루션은 상담과 방문 케어에 필요한 최소한의 개인정보만 받고, 그 목적 안에서만 사용합니다.</p><p class="lead" style="font-size:15px">시행일 2026년 12월 13일</p></div></section>
@@ -362,7 +376,7 @@ pvp='''<section class="ph"><div class="wrap st"><p class="eyebrow">PRIVACY</p><h
 <div class="pi"><h2>7. 쿠키</h2>
 <p>홈페이지는 자체적으로 쿠키를 사용해 개인정보를 수집하지 않습니다.</p></div>
 <div class="pi"><h2>8. 개인정보 보호책임자</h2>
-<ul><li>성명: 송형원 (대표)</li><li>연락처: 010-8048-6321</li><li>사업장: 부산 강서구 명지국제7로 133</li></ul>
+<ul><li>성명: 송형원 (대표)</li><li>연락처: <a href="tel:01080486321">010-8048-6321</a></li><li>사업장: 부산 강서구 명지국제7로 133</li></ul>
 <p>개인정보와 관련한 문의는 위 연락처로 주시면 성실히 답변드립니다.</p></div>
 <div class="pi"><h2>9. 방침의 변경</h2>
 <p>이 방침이 바뀌면 홈페이지에 변경 내용과 시행일을 안내합니다.</p></div>

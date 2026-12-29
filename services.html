@@ -141,6 +141,35 @@
  var rl=$('#rlist');
  if(rl)$$('.filters button').forEach(function(b){b.addEventListener('click',function(){$$('.filters button').forEach(function(z){z.classList.remove('on');z.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');if(fr)fr(b.dataset.f=='all'?null:b.dataset.f)})});
 })();
+
+// ── 클린솔루션 자체 방문·문의 집계 (Cloudflare Worker /api/hit, 2026-12-29) ──
+// 페이지뷰(pv)·당일 첫 방문(uv)·네이버 예약 클릭(booking)·문자(sms)·전화(tel)만 보낸다. IP·쿠키·개인정보 없음.
+(function(){
+ try{
+  if(navigator.webdriver) return;
+  var h=location.hostname;
+  if(!h||h==='localhost'||h==='127.0.0.1'||h==='::1') return;
+  var day=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  var send=function(e,uv){
+   try{
+    var body=JSON.stringify({e:e,p:location.pathname||'/',uv:uv?1:0});
+    if(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',new Blob([body],{type:'text/plain'}))) return;
+    fetch('/api/hit',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});
+   }catch(_){}
+  };
+  var first=false,k='cs_uv_'+day;
+  try{if(!localStorage.getItem(k)){first=true;localStorage.setItem(k,day)}}catch(_){}
+  send('pv',first);
+  document.addEventListener('click',function(ev){
+   var t=ev.target,a=(t&&t.closest)?t.closest('a[href]'):null;
+   if(!a) return;
+   var href=a.getAttribute('href')||'';
+   if(href.indexOf('booking.naver.com')>-1) send('booking',0);
+   else if(href.indexOf('sms:')===0) send('sms',0);
+   else if(href.indexOf('tel:')===0) send('tel',0);
+  },true);
+ }catch(_){}
+})();
 </script>
 </body>
 </html>

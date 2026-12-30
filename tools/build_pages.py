@@ -148,7 +148,11 @@ def band(h='깨끗해진 하루를 예약하세요',p='방문 가능한 날짜�
 
 # ---------- index
 # ---------- AEO 직답 블록 (가격·공정 수치는 가격표·공정 정본과 동일)
-def _qa_html(qs,title,eyebrow='QUICK ANSWER'):
+def _man(t):
+    t=re.sub(r'(\d+),000~(\d+),000원',lambda m:f'{int(m.group(1))//10}만~{int(m.group(2))//10}만원',t)
+    return re.sub(r'(\d+),000원',lambda m:f'{int(m.group(1))//10}만원',t)
+def _qa_html(qs,title,eyebrow='QUICK ANSWER',short=False):
+    if short: qs=[(q,_man(a)) for q,a in qs]
     return f'<section class="qa"><div class="wrap"><p class="eyebrow rv">{eyebrow}</p><h2 class="rv">{title}</h2><div class="faq rv">'+''.join(f'<details open><summary>{_h.escape(q)}</summary><p>{_h.escape(a)}</p></details>' for q,a in qs)+'</div></div></section>'
 def _faq_ld(qs): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qs]}
 IDX_QS=[('부산 매트리스 청소 가격은 얼마인가요?','건식·습식·고온 스팀을 모두 포함해 싱글·슈퍼싱글 80,000원, 퀸·더블 90,000원, 킹 100,000원, 라지킹 120,000원입니다. 후면 케어는 40,000~70,000원으로 추가 선택할 수 있고, 고온 스팀 추가금은 0원입니다.'),
@@ -156,7 +160,7 @@ IDX_QS=[('부산 매트리스 청소 가격은 얼마인가요?','건식·습식
 ('청소는 어떤 순서로 진행하나요?','UV-C 살균 → 오염진단 → 건식 → 습식 → 고온 스팀 → 피톤치드 연무, 6단계입니다. 습식은 맑은 물이 나올 때까지 반복하고, 가죽 소파는 스팀 대신 전용 관리로 진행합니다.'),
 ('청소 후 얼마나 지나야 마르나요?','소재·실내 습도·계절에 따라 다르지만 일반적으로 반나절~하루입니다. 환기와 선풍기·제습기를 함께 쓰면 빨라집니다.'),
 ('어느 지역까지 방문하나요?','부산 강서구 명지동을 기반으로 강서구·사하구·해운대구·수영구·동래구·부산진구·연제구 등 부산 전역과 김해시를 방문합니다.')]
-IDXQ=_qa_html(IDX_QS,'부산 매트리스 청소·부산 소파 청소, 핵심만 먼저 답해드립니다')
+IDXQ=_qa_html(IDX_QS,'부산 매트리스 청소·부산 소파 청소, 핵심만 먼저 답해드립니다',short=True)
 IDXQA=f'''<section class="qa"><div class="wrap"><p class="eyebrow rv">BY THE NUMBERS</p><h2 class="rv">숫자로 보는 클린솔루션 케어</h2><ul class="gl rv"><li><b>6단계</b> 공정: UV-C 살균·오염진단·건식·습식·고온 스팀·피톤치드 연무</li><li><b>분당 40,000번</b> 진동 흡입으로 섬유 속 먼지를 먼저 회수</li><li><b>0원</b> 스팀 추가금 (고온 스팀 포함 정찰제)</li><li><b>★5.0 · {REVTOTAL}</b> 네이버 플레이스 평점과 리뷰 수</li><li><b>4개 품목</b> 매트리스·패브릭 소파·가죽 소파·카페트, 가격 60,000원~210,000원</li><li><b>반나절~하루</b> 일반적인 건조 시간</li></ul></div></section>'''
 MQ=f'''<div class="mq rv" id="mq" role="region" aria-label="고객 후기 가로 슬라이드"><div class="mq-vp" tabindex="0"><div class="mq-tr" id="mqtr">{''.join(rcard(x) for x in reviews_all())}</div></div><div class="wrap"><div class="mq-ctl"><button type="button" data-mq="prev" aria-label="이전 후기">←</button><button type="button" data-mq="next" aria-label="다음 후기">→</button><button type="button" class="pp" data-mq="pp" aria-pressed="false">일시정지</button></div></div></div>'''
 # 홈 보강(듀엣 P10 + 스킬 차용, 2026-12-12): 작업 순서 6단계·품목별 전후·품목 카드 시작가·접이식 가격표

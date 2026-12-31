@@ -149,8 +149,9 @@ def band(h='깨끗해진 하루를 예약하세요',p='방문 가능한 날짜�
 # ---------- index
 # ---------- AEO 직답 블록 (가격·공정 수치는 가격표·공정 정본과 동일)
 def _man(t):
-    t=re.sub(r'(\d+),000~(\d+),000원',lambda m:f'{int(m.group(1))//10}만~{int(m.group(2))//10}만원',t)
-    return re.sub(r'(\d+),000원',lambda m:f'{int(m.group(1))//10}만원',t)
+    f=lambda n:(f'{n//10}' if n%10==0 else f'{n/10:g}')+'만'
+    t=re.sub(r'(\d+),000~(\d+),000원',lambda m:f'{f(int(m.group(1)))}~{f(int(m.group(2)))}원',t)
+    return re.sub(r'(\d+),000원',lambda m:f'{f(int(m.group(1)))}원',t)
 def _qa_html(qs,title,eyebrow='QUICK ANSWER',short=False):
     if short: qs=[(q,_man(a)) for q,a in qs]
     return f'<section class="qa"><div class="wrap"><p class="eyebrow rv">{eyebrow}</p><h2 class="rv">{title}</h2><div class="faq rv">'+''.join(f'<details open><summary>{_h.escape(q)}</summary><p>{_h.escape(a)}</p></details>' for q,a in qs)+'</div></div></section>'
@@ -271,7 +272,7 @@ PR_QS=[('부산 매트리스 청소 가격은 얼마인가요?','건식+습식+�
 ('스팀 추가금이 있나요?','없습니다. 고온 스팀은 추가금 0원 정찰제입니다.'),
 ('오염이 심하면 추가금이 있나요?','없습니다. 오염 정도에 따른 추가금은 받지 않습니다.'),
 ('출장비가 따로 있나요?','없습니다. 표의 금액은 출장비가 포함된 금액입니다.')]
-PRQA=_qa_html(PR_QS,'부산 매트리스 청소·부산 소파 청소 가격, 한눈에 정리','PRICE ANSWER')
+PRQA=_qa_html(PR_QS,'부산 매트리스 청소·부산 소파 청소 가격, 한눈에 정리','PRICE ANSWER',short=True)
 pr=f'''<section class="ph photo"><img class="hero-bg" src="img/steam_mattress.jpg" alt="매트리스 고온 스팀 케어"><div class="wrap st"><p class="eyebrow">PRICING</p><h1>투명한 <em>정찰제</em> 가격표</h1><p class="lead">부산 매트리스 청소·부산 소파 청소 2026년 기준 가격표입니다. 모든 작업에 UV-C 살균, 피톤치드 기본 제공.</p></div></section>
 <section><div class="wrap"><p class="pnote rv">표의 금액은 <b>출장비 포함</b> 금액이며, <b>오염 정도에 따른 추가금은 없습니다.</b></p><div class="rv"><div class="tabs" role="tablist" data-tabs>{btn}</div>{panels}</div>
 <div class="guide3">
